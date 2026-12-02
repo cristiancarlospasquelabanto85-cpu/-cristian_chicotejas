@@ -1,36 +1,490 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#fffaf3"><meta name="description" content="Chicotejas artesanales preparadas con cariño. Elige tus favoritas y coordina tu pedido por WhatsApp.">
-  <title>Cristian Chicotejas — Un dulce momento</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css"><script defer src="config.js"></script><script defer src="app.js"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cristian Chicotejas | Dulces artesanales</title>
+
+  <meta name="description" content="Chicotejas artesanales hechas con cariño. Descubre nuestros sabores y realiza tu pedido por WhatsApp.">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --chocolate: #4b261c;
+      --brown: #74452f;
+      --cream: #fff8ee;
+      --gold: #d9a85b;
+      --white: #ffffff;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: var(--cream);
+      color: var(--chocolate);
+      line-height: 1.6;
+    }
+
+    header {
+      background: var(--white);
+      padding: 18px 8%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 15px;
+      box-shadow: 0 3px 15px #0000000c;
+    }
+
+    .logo {
+      font-size: 24px;
+      font-weight: bold;
+      color: var(--chocolate);
+    }
+
+    .logo span {
+      color: var(--gold);
+    }
+
+    nav {
+      display: flex;
+      gap: 22px;
+      align-items: center;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--chocolate);
+      font-weight: bold;
+    }
+
+    nav a:hover {
+      color: var(--gold);
+    }
+
+    .hero {
+      min-height: 540px;
+      padding: 70px 8%;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: 40px;
+      background: linear-gradient(120deg, #fff8ee, #f2dfc6);
+    }
+
+    .hero h1 {
+      font-size: clamp(36px, 5vw, 60px);
+      line-height: 1.1;
+      margin: 20px 0;
+    }
+
+    .hero p {
+      font-size: 18px;
+      margin-bottom: 25px;
+      color: #735748;
+    }
+
+    .tag {
+      color: #986d3b;
+      font-weight: bold;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .hero img {
+      width: 100%;
+      height: 390px;
+      object-fit: cover;
+      border-radius: 25px;
+      box-shadow: 0 15px 35px #4b261c30;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 13px 23px;
+      border-radius: 30px;
+      text-decoration: none;
+      background: var(--chocolate);
+      color: white;
+      font-weight: bold;
+      border: none;
+      cursor: pointer;
+      transition: .3s;
+    }
+
+    .btn:hover {
+      background: var(--brown);
+      transform: translateY(-2px);
+    }
+
+    .btn-gold {
+      background: var(--gold);
+      color: var(--chocolate);
+    }
+
+    section {
+      padding: 75px 8%;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .section-title h2 {
+      font-size: 36px;
+      margin: 10px 0;
+    }
+
+    .section-title p {
+      color: #806657;
+    }
+
+    .products {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 25px;
+    }
+
+    .product {
+      background: white;
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 5px 20px #4b261c12;
+      transition: .3s;
+    }
+
+    .product:hover {
+      transform: translateY(-7px);
+      box-shadow: 0 12px 30px #4b261c20;
+    }
+
+    .product img {
+      width: 100%;
+      height: 240px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .product-info {
+      padding: 22px;
+    }
+
+    .product h3 {
+      font-size: 21px;
+      margin-bottom: 8px;
+    }
+
+    .product p {
+      color: #806657;
+      margin-bottom: 15px;
+    }
+
+    .price {
+      font-size: 21px;
+      font-weight: bold;
+      color: #a36d2e;
+      margin-bottom: 15px;
+    }
+
+    .product .btn {
+      width: 100%;
+      text-align: center;
+    }
+
+    .about {
+      background: #f0e0ce;
+      text-align: center;
+    }
+
+    .about p {
+      max-width: 700px;
+      margin: 15px auto 25px;
+      color: #735748;
+    }
+
+    .delivery {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 35px;
+      align-items: center;
+    }
+
+    .delivery img {
+      width: 100%;
+      height: 320px;
+      object-fit: cover;
+      border-radius: 20px;
+    }
+
+    .delivery h2 {
+      font-size: 34px;
+      margin-bottom: 15px;
+    }
+
+    .delivery p {
+      margin-bottom: 20px;
+      color: #806657;
+    }
+
+    footer {
+      background: var(--chocolate);
+      color: white;
+      padding: 35px 8%;
+      text-align: center;
+    }
+
+    footer p {
+      margin: 8px 0;
+    }
+
+    .whatsapp-float {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      z-index: 10;
+      background: #25d366;
+      color: white;
+      padding: 15px 20px;
+      border-radius: 40px;
+      text-decoration: none;
+      font-weight: bold;
+      box-shadow: 0 5px 20px #0003;
+    }
+
+    @media (max-width: 850px) {
+      .hero,
+      .delivery {
+        grid-template-columns: 1fr;
+      }
+
+      .products {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .hero img {
+        height: 300px;
+      }
+    }
+
+    @media (max-width: 550px) {
+      header {
+        justify-content: center;
+        text-align: center;
+      }
+
+      nav {
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+
+      .products {
+        grid-template-columns: 1fr;
+      }
+
+      section {
+        padding: 55px 6%;
+      }
+
+      .hero {
+        padding: 55px 6%;
+      }
+
+      .section-title h2 {
+        font-size: 29px;
+      }
+    }
+  </style>
 </head>
+
 <body>
-  <div class="announcement"><span>Un detalle dulce, hecho con cariño</span><span>Pedidos por WhatsApp <b>·</b> Delivery a coordinar</span></div>
-  <header class="header"><a class="brand" href="#inicio" aria-label="Cristian Chicotejas, inicio"><span class="brand-mark">cc</span><span class="brand-name">cristian <b>chicotejas</b><small>ARTESANAL · PERÚ</small></span></a>
-    <button class="menu-toggle" aria-label="Abrir menú" aria-expanded="false">☰</button><nav class="nav"><a href="#productos">Productos</a><a href="#ofertas">Ofertas</a><a href="#nosotros">Nosotros</a><a href="#contacto">Contacto</a></nav>
-    <button class="cart-trigger" aria-label="Abrir carrito">Bolsa <span class="bag-icon">▱</span><i id="cart-count">0</i></button>
+
+  <header>
+    <div class="logo">Cristian <span>Chicotejas</span></div>
+
+    <nav>
+      <a href="#inicio">Inicio</a>
+      <a href="#productos">Productos</a>
+      <a href="#nosotros">Nosotros</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
   </header>
+
   <main>
-    <section class="hero" id="inicio"><div class="hero-copy"><div class="eyebrow"><span>✦</span> UN DULCE MOMENTO, UN SABOR INOLVIDABLE</div><h1>El dulce que convierte cada momento en <em>algo especial.</em></h1><p>Chicotejas artesanales, preparadas con ingredientes de calidad y mucho cariño. Elige tus sabores favoritos y regala un momento para recordar.</p><div class="hero-actions"><a href="#productos" class="button button-dark">Descubrir sabores <span>↗</span></a><a class="text-link whatsapp-link" href="#">Pedir por WhatsApp <span>↗</span></a></div><div class="hero-proof"><div class="proof-seal">✳</div><div><strong>Un regalo hecho a mano</strong><small>Pequeños detalles, grandes momentos.</small></div></div></div>
-      <div class="hero-art"><div class="art-halo"></div><span class="art-caption caption-one">Una pausa<br>deliciosa</span><span class="art-caption caption-two">100% artesanal</span><div class="product-orbit orbit-back"></div><div class="hero-chocolate hero-c1"><img src="assets/chicoteja-real-3.png" alt="Chicoteja con pecanas, abierta para mostrar el relleno"></div><div class="hero-chocolate hero-c2"><img src="assets/chicoteja-real-4.png" alt="Chicotejas de chocolate de cobertura lisa"></div><div class="hero-box"><img src="assets/caja.svg" alt="Caja ilustrativa de chicotejas para compartir"></div><span class="sparkle s1">✳</span><span class="sparkle s2">✧</span><span class="sparkle s3">·</span><div class="hero-note"><span>PARA COMPARTIR</span><b>Un gusto que<br>se queda contigo</b></div></div>
-      <a class="scroll-cue" href="#productos"><span>↓</span> DESLIZA PARA DESCUBRIR</a></section>
-    <section class="marquee" aria-label="Hecho con cariño"><div>CHOCOLATE DE VERDAD <i>✦</i> MOMENTOS PARA COMPARTIR <i>✦</i> UN DETALLE ESPECIAL <i>✦</i> HECHO CON CARIÑO <i>✦</i> </div></section>
-    <section class="section products-section" id="productos"><div class="section-head"><div><div class="eyebrow">NUESTRO PEQUEÑO UNIVERSO</div><h2>Un antojo para<br><em>cada ocasión.</em></h2></div><p>Del primer mordisco al último, cada chicoteja está preparada para hacerte sonreír.</p></div><div id="filters" class="filters"></div><div id="product-grid" class="product-grid"></div></section>
-    <section class="offer-section" id="ofertas"><div class="offer-intro"><div class="eyebrow">UN POQUITO MÁS PARA COMPARTIR</div><h2>Los momentos<br>dulces vienen<br>en <em>cajita.</em></h2><p>Para celebrar, agradecer o darte un gusto porque sí.</p><a href="#productos" class="text-link">Encuentra tu favorita <span>↗</span></a></div><div id="offer-grid" class="offer-grid"></div><div class="offer-decoration">cc</div></section>
-    <section class="story section" id="nosotros"><div class="story-art"><div class="story-stamp">HECHO<br><span>CON</span><br>CARIÑO <b>✳</b></div><div class="story-disc"><img src="assets/chicoteja-real-3.png" alt="Chicoteja de pecana y manjar artesanal"></div><span class="story-sprinkle sp-a">✧</span><span class="story-sprinkle sp-b">✦</span></div><div class="story-copy"><div class="eyebrow">UNA HISTORIA CON SABOR A HOGAR</div><h2>Lo bueno se<br>hace <em>despacito.</em></h2><p>Cristian Chicotejas nace con el propósito de compartir el sabor de las deliciosas chicotejas artesanales. Queremos que cada producto transmita calidad, dedicación y momentos especiales.</p><p>Nuestro compromiso es ofrecer una experiencia dulce y cercana a cada cliente. Cada pieza se prepara con calma, con buenos ingredientes y con ganas de compartir algo rico.</p><a class="text-link" href="#contacto">Conversemos <span>↗</span></a></div></section>
-    <section class="gallery-section"><div class="section gallery-inner"><div class="section-head"><div><div class="eyebrow">UN VISTAZO A LO DULCE</div><h2>Hechas para<br><em>disfrutarse.</em></h2></div><p>Fotos reales de tus chicotejas y sus distintas presentaciones. Toca una imagen para verla más grande.</p></div><div class="gallery-grid"><button class="gallery-tile gallery-large" data-zoom="assets/chicoteja-real-1.png" data-name="Chicotejas rellenas de manjar"><img src="assets/chicoteja-real-1.png" alt="Chicotejas bañadas en chocolate, una partida para mostrar el relleno"><span>Rellenas de manjar <b>↗</b></span></button><button class="gallery-tile gallery-box" data-zoom="assets/chicoteja-real-2.png" data-name="Chicotejas con coco"><img src="assets/chicoteja-real-2.png" alt="Chicotejas cubiertas de chocolate sobre coco rallado"><span>Con coco rallado <b>↗</b></span></button><button class="gallery-tile gallery-detail" data-zoom="assets/chicoteja-real-3.png" data-name="Chicoteja abierta con pecanas"><img src="assets/chicoteja-real-3.png" alt="Chicoteja abierta con pecanas caramelizadas"><span>Pecana caramelizada <b>↗</b></span></button><button class="gallery-tile gallery-detail" data-zoom="assets/chicoteja-real-4.png" data-name="Chicotejas de chocolate liso"><img src="assets/chicoteja-real-4.png" alt="Chicotejas redondeadas con cobertura lisa de chocolate"><span>Cobertura de chocolate <b>↗</b></span></button></div></div></section>
-    <section class="delivery"><div class="delivery-copy"><div class="eyebrow">HECHO PARA LLEGAR</div><h2>Tu próximo<br>momento dulce<br>está <em>en camino.</em></h2><p>Coordinamos contigo la entrega o el recojo para que solo tengas que disfrutar.</p><div class="delivery-options"><div><span>01</span><b>A tu puerta</b><small>Consulta cobertura y tarifa</small></div><div><span>02</span><b>Recojo</b><small>Coordina el punto por WhatsApp</small></div></div><a class="button button-cream whatsapp-link" href="#">Coordinar mi pedido <span>↗</span></a><small class="fineprint">Tarifas y cobertura se confirman antes de aceptar el pedido.</small></div><div class="delivery-art"><div class="delivery-sun"></div><div class="delivery-scooter"><span class="scoot-box">cc<br><small>dulce<br>momento</small></span><span class="scoot-body"></span><span class="scoot-seat"></span><i class="wheel wheel-a"></i><i class="wheel wheel-b"></i></div><div class="road"></div><span class="delivery-star">✦</span><span class="delivery-label">con mucho<br><b>cariño</b></span></div></section>
-    <section class="kind-words section"><div class="section-head"><div><div class="eyebrow">PALABRAS DULCES</div><h2>Pequeños momentos,<br><em>grandes sonrisas.</em></h2></div><span class="sample-note">EJEMPLOS DEMOSTRATIVOS · REEMPLAZAR POR OPINIONES REALES</span></div><div class="review-grid"><article><div class="stars">★★★★★</div><p>“El regalo quedó precioso y las chicotejas estaban buenísimas. Se nota el cariño en los detalles.”</p><span>— Opinión de ejemplo</span><i>“</i></article><article><div class="stars">★★★★★</div><p>“La combinación de manjar y pecanas es increíble. Ya quiero probar la caja surtida.”</p><span>— Opinión de ejemplo</span><i>“</i></article><article><div class="stars">★★★★★</div><p>“Una opción perfecta para compartir en familia. ¡El empaque también es hermoso!”</p><span>— Opinión de ejemplo</span><i>“</i></article></div></section>
-    <section class="faq section" id="contacto"><div class="faq-heading"><div class="eyebrow">AQUÍ ESTAMOS PARA AYUDARTE</div><h2>Lo que quieras<br><em>saber.</em></h2><p>¿Te quedó alguna duda? Escríbenos y lo conversamos.</p><a class="text-link whatsapp-link" href="#">Ir a WhatsApp <span>↗</span></a></div><div id="faq-list" class="faq-list"></div></section>
+    <section class="hero" id="inicio">
+      <div>
+        <span class="tag">Un dulce momento</span>
+
+        <h1>Un sabor que se queda contigo.</h1>
+
+        <p>
+          Descubre nuestras deliciosas chicotejas artesanales,
+          preparadas con cariño para compartir momentos especiales.
+        </p>
+
+        <a href="#productos" class="btn">Descubrir sabores</a>
+        <a href="#contacto" class="btn btn-gold">Hacer un pedido</a>
+      </div>
+
+      <img
+        src="https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&w=1000&q=85"
+        alt="Deliciosos chocolates artesanales">
+    </section>
+
+    <section id="productos">
+      <div class="section-title">
+        <span class="tag">Nuestro pequeño universo</span>
+        <h2>Elige tu dulce favorito</h2>
+        <p>Un detalle especial para compartir o regalar.</p>
+      </div>
+
+      <div class="products">
+
+        <article class="product">
+          <img
+            src="https://images.unsplash.com/photo-1511381939415-e44015466834?auto=format&fit=crop&w=800&q=85"
+            alt="Chocolates artesanales"
+            loading="lazy">
+
+          <div class="product-info">
+            <h3>Chicotejas de chocolate</h3>
+            <p>Deliciosa cobertura de chocolate para disfrutar en cualquier momento.</p>
+            <div class="price">Consultar precio</div>
+
+            <button class="btn" onclick="pedir('Chicotejas de chocolate')">
+              Pedir por WhatsApp
+            </button>
+          </div>
+        </article>
+
+        <article class="product">
+          <img
+            src="https://images.unsplash.com/photo-1548907040-4d42e3b6c9b8?auto=format&fit=crop&w=800&q=85"
+            alt="Chocolates con relleno"
+            loading="lazy">
+
+          <div class="product-info">
+            <h3>Chicotejas rellenas</h3>
+            <p>Una combinación dulce y deliciosa con un relleno irresistible.</p>
+            <div class="price">Consultar precio</div>
+
+            <button class="btn" onclick="pedir('Chicotejas rellenas')">
+              Pedir por WhatsApp
+            </button>
+          </div>
+        </article>
+
+        <article class="product">
+          <img
+            src="https://images.unsplash.com/photo-1481391319762-47dff72954d9?auto=format&fit=crop&w=800&q=85"
+            alt="Caja de chocolates para regalar"
+            loading="lazy">
+
+          <div class="product-info">
+            <h3>Caja para regalar</h3>
+            <p>Un hermoso detalle para cumpleaños, aniversarios y ocasiones especiales.</p>
+            <div class="price">Consultar precio</div>
+
+            <button class="btn" onclick="pedir('Caja de chicotejas para regalar')">
+              Pedir por WhatsApp
+            </button>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <section class="about" id="nosotros">
+      <span class="tag">Hecho con cariño</span>
+      <h2>Una historia con sabor a hogar</h2>
+
+      <p>
+        En Cristian Chicotejas queremos compartir el sabor de los dulces
+        artesanales. Cada detalle está pensado para ofrecerte una
+        experiencia dulce, especial y llena de cariño.
+      </p>
+
+      <a href="#contacto" class="btn">Conócenos por WhatsApp</a>
+    </section>
+
+    <section class="delivery">
+      <img
+        src="https://images.unsplash.com/photo-1549465220-1a8b9238cd48?auto=format&fit=crop&w=1000&q=85"
+        alt="Regalo especial preparado con cariño"
+        loading="lazy">
+
+      <div>
+        <span class="tag">Hecho para llegar</span>
+        <h2>Tu próximo momento dulce está en camino.</h2>
+
+        <p>
+          Realiza tu pedido por WhatsApp y coordinamos contigo
+          la entrega o el recojo de tus chicotejas.
+        </p>
+
+        <p>
+          <strong>Delivery:</strong> consulta la cobertura y tarifa
+          antes de confirmar tu pedido.
+        </p>
+
+        <a href="#contacto" class="btn">Coordinar mi pedido</a>
+      </div>
+    </section>
+
+    <section class="about" id="contacto">
+      <span class="tag">Estamos para ayudarte</span>
+      <h2>¿Se te antojó algo dulce?</h2>
+
+      <p>
+        Escríbenos y consulta nuestros sabores, precios y opciones
+        para regalar o compartir.
+      </p>
+
+      <a
+        href="https://wa.me/51927411308"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn">
+        Contactar por WhatsApp
+      </a>
+    </section>
   </main>
-  <footer class="footer"><a class="brand brand-footer" href="#inicio"><span class="brand-mark">cc</span><span class="brand-name">cristian <b>chicotejas</b><small>ARTESANAL · PERÚ</small></span></a><span>Un dulce momento, un sabor inolvidable.</span><div><a href="#productos">Productos</a><a class="whatsapp-link" href="#">WhatsApp ↗</a></div><small>© 2025 Cristian Chicotejas · Hecho con cariño</small></footer>
-  <a class="whatsapp-float whatsapp-link" href="#" aria-label="Haz tu pedido por WhatsApp"><span class="wa-mark"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3.2A12.6 12.6 0 0 0 5.2 22.3L3.5 28.7l6.6-1.7A12.7 12.7 0 1 0 16 3.2Zm0 22.9c-2 0-4-.5-5.7-1.6l-.4-.2-3.9 1 1-3.8-.2-.4A10.2 10.2 0 1 1 16 26.1Zm5.6-7.6c-.3-.2-1.9-1-2.2-1.1-.3-.1-.5-.2-.7.2-.2.3-.8 1.1-1 1.3-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.7-1.7-1-.9-1.7-2-1.9-2.3-.2-.3 0-.5.1-.6l.5-.6c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.6s-.7-1.8-1-2.5c-.3-.7-.5-.6-.7-.6h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.7s1.2 3.1 1.4 3.3c.2.2 2.3 3.5 5.5 4.9.8.3 1.4.6 1.9.7.8.3 1.5.2 2.1.1.6-.1 1.9-.8 2.1-1.5.3-.7.3-1.3.2-1.5-.1-.2-.3-.3-.6-.4Z"/></svg></span><span>¡Hagamos tu pedido!</span><b>↗</b></a>
-  <div class="toast" id="toast" role="status"></div>
-  <div class="overlay" id="overlay"></div><aside class="cart-drawer" id="cart-drawer" aria-label="Tu bolsa" aria-hidden="true"><div class="drawer-top"><div><span class="eyebrow">TU SELECCIÓN</span><h2>Tu <em>bolsa.</em></h2></div><button class="icon-button close-cart" aria-label="Cerrar carrito">×</button></div><div class="cart-items" id="cart-items"></div><div class="cart-bottom"><p class="delivery-hint">El delivery se confirma contigo por WhatsApp.</p><div class="price-row"><span>Subtotal</span><b id="subtotal">S/ 0.00</b></div><div class="price-row"><span>Delivery <small>(referencial)</small></span><b id="delivery-total">S/ 0.00</b></div><div class="price-row total-row"><span>Total estimado</span><b id="total">S/ 0.00</b></div><button class="button button-dark checkout-button" id="checkout-open">Finalizar por WhatsApp <span>↗</span></button><button class="continue-shopping close-cart">Seguir descubriendo</button></div></aside>
-  <div class="modal-wrap" id="checkout-modal" aria-hidden="true"><div class="checkout-modal"><div class="drawer-top"><div><span class="eyebrow">YA CASI ESTÁ</span><h2>Cuéntanos <em>de ti.</em></h2></div><button class="icon-button close-modal" aria-label="Cerrar formulario">×</button></div><p class="modal-intro">Completa tus datos y te llevamos a WhatsApp para coordinar el pedido.</p><form id="checkout-form"><label>Tu nombre<input name="name" required maxlength="70" placeholder="¿Cómo te llamas?"></label><label>Teléfono de contacto<input name="phone" required inputmode="tel" maxlength="20" placeholder="Tu número"></label><fieldset><legend>¿Cómo lo recibes?</legend><label class="radio-card"><input type="radio" name="deliveryMode" value="delivery" checked><span>A domicilio</span></label><label class="radio-card"><input type="radio" name="deliveryMode" value="pickup"><span>Recojo</span></label></fieldset><label class="address-field">Dirección de entrega<input name="address" maxlength="160" placeholder="Dirección y distrito"></label><label class="address-field">Referencia<textarea name="reference" rows="2" maxlength="140" placeholder="Un punto de referencia"></textarea></label><label>Método de pago<select name="payment"><option value="Por coordinar">Por coordinar</option><option>Efectivo</option><option>Transferencia</option><option>Yape / Plin</option></select></label><label>Un comentario <small>(opcional)</small><textarea name="comments" rows="2" maxlength="200" placeholder="¿Es un regalo? ¿Una dedicatoria?"></textarea></label><div class="form-total"><span>Total estimado</span><b id="checkout-total">S/ 0.00</b></div><p class="form-note">Pedido sujeto a confirmación. No se realiza ningún cobro aquí.</p><button class="button button-dark" type="submit">Enviar pedido por WhatsApp <span>↗</span></button></form></div></div>
-  <div class="lightbox" id="lightbox" aria-hidden="true"><button aria-label="Cerrar imagen">×</button><img src="" alt=""></div>
-</body></html>
+
+  <footer>
+    <div class="logo" style="color:white">
+      Cristian <span>Chicotejas</span>
+    </div>
+
+    <p>Un dulce momento, un sabor inolvidable.</p>
+    <p>© 2026 Cristian Chicotejas · Hecho con cariño</p>
+  </footer>
+
+  <a
+    class="whatsapp-float"
+    href="https://wa.me/51927411308"
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Contactar por WhatsApp">
+    WhatsApp
+  </a>
+
+  <script>
+    const telefono = "51927411308";
+
+    function pedir(producto) {
+      const mensaje = `Hola, Cristian Chicotejas. Me interesa pedir: ${producto}. ¿Me puedes brindar información sobre el precio y la entrega?`;
+
+      const enlace = `https://wa.me/${telefono}?text=${encodeURIComponent(mensaje)}`;
+
+      window.open(enlace, "_blank");
+    }
+  </script>
+
+</body>
+</html>
