@@ -4,300 +4,698 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Cristian Chicotejas | Dulces artesanales</title>
 
-  <meta name="description" content="Chicotejas artesanales hechas con cariño. Descubre nuestros sabores y realiza tu pedido por WhatsApp.">
+  <title>Cristian Chicotejas | Dulces que enamoran</title>
+
+  <meta name="description" content="Descubre las deliciosas chicotejas de Cristian Chicotejas. Regala momentos dulces y realiza tu pedido por WhatsApp.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
 
   <style>
+    :root {
+      --dark: #1c0c08;
+      --brown: #3c1c13;
+      --cream: #fff4e5;
+      --gold: #f2c078;
+      --orange: #ff9f43;
+      --white: #fffaf4;
+    }
+
     * {
       margin: 0;
       padding: 0;
       box-sizing: border-box;
     }
 
-    :root {
-      --chocolate: #4b261c;
-      --brown: #74452f;
-      --cream: #fff8ee;
-      --gold: #d9a85b;
-      --white: #ffffff;
+    html {
+      scroll-behavior: smooth;
     }
 
     body {
-      font-family: Arial, sans-serif;
-      background: var(--cream);
-      color: var(--chocolate);
-      line-height: 1.6;
+      background: var(--dark);
+      color: var(--white);
+      font-family: "DM Sans", sans-serif;
+      overflow-x: hidden;
     }
 
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font: inherit;
+    }
+
+    .container {
+      width: min(1180px, 90%);
+      margin: auto;
+    }
+
+    /* NAVEGACIÓN */
+
     header {
-      background: var(--white);
-      padding: 18px 8%;
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 10;
+      padding: 25px 0;
+    }
+
+    .navbar {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      flex-wrap: wrap;
-      gap: 15px;
-      box-shadow: 0 3px 15px #0000000c;
+      gap: 25px;
     }
 
     .logo {
       font-size: 24px;
-      font-weight: bold;
-      color: var(--chocolate);
+      font-weight: 800;
+      letter-spacing: -1px;
     }
 
     .logo span {
       color: var(--gold);
     }
 
-    nav {
+    .nav-links {
       display: flex;
-      gap: 22px;
       align-items: center;
+      gap: 30px;
+      color: #f3dfce;
+      font-size: 14px;
     }
 
-    nav a {
-      text-decoration: none;
-      color: var(--chocolate);
-      font-weight: bold;
-    }
-
-    nav a:hover {
+    .nav-links a:hover {
       color: var(--gold);
     }
 
+    .nav-button {
+      padding: 12px 22px;
+      background: var(--gold);
+      color: var(--dark);
+      border-radius: 30px;
+      font-weight: 700;
+    }
+
+    /* PORTADA */
+
     .hero {
-      min-height: 540px;
-      padding: 70px 8%;
+      position: relative;
+      min-height: 780px;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse at 75% 45%, #63341e 0%, transparent 45%),
+        linear-gradient(120deg, #1c0c08, #32170f 65%, #1c0c08);
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      width: 500px;
+      height: 500px;
+      border: 1px solid #f2c07822;
+      border-radius: 50%;
+      right: -100px;
+      top: 100px;
+      box-shadow:
+        0 0 0 60px #f2c07808,
+        0 0 0 120px #f2c07805;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
       display: grid;
       grid-template-columns: 1fr 1fr;
       align-items: center;
       gap: 40px;
-      background: linear-gradient(120deg, #fff8ee, #f2dfc6);
+      padding-top: 100px;
+    }
+
+    .hero-text {
+      animation: appear 1s ease both;
+    }
+
+    .eyebrow {
+      color: var(--gold);
+      text-transform: uppercase;
+      letter-spacing: 4px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    h1, h2, h3 {
+      font-family: "Playfair Display", serif;
     }
 
     .hero h1 {
-      font-size: clamp(36px, 5vw, 60px);
-      line-height: 1.1;
-      margin: 20px 0;
+      font-size: clamp(44px, 6vw, 78px);
+      line-height: 1.05;
+      margin: 25px 0;
+      letter-spacing: -2px;
     }
 
-    .hero p {
-      font-size: 18px;
-      margin-bottom: 25px;
-      color: #735748;
+    .hero h1 span {
+      color: var(--gold);
+      font-style: italic;
     }
 
-    .tag {
-      color: #986d3b;
-      font-weight: bold;
-      letter-spacing: 2px;
-      text-transform: uppercase;
+    .hero-text p {
+      max-width: 450px;
+      color: #d5bca8;
+      font-size: 17px;
+      line-height: 1.9;
+      margin-bottom: 30px;
     }
 
-    .hero img {
-      width: 100%;
-      height: 390px;
-      object-fit: cover;
-      border-radius: 25px;
-      box-shadow: 0 15px 35px #4b261c30;
+    .buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 15px;
     }
 
     .btn {
-      display: inline-block;
-      padding: 13px 23px;
-      border-radius: 30px;
-      text-decoration: none;
-      background: var(--chocolate);
-      color: white;
-      font-weight: bold;
-      border: none;
-      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 15px 25px;
+      border-radius: 40px;
+      font-size: 14px;
+      font-weight: 700;
       transition: .3s;
+      cursor: pointer;
+      border: none;
     }
 
-    .btn:hover {
-      background: var(--brown);
-      transform: translateY(-2px);
+    .btn-primary {
+      background: linear-gradient(135deg, #ffe0a1, #e9a84d);
+      color: #2b130b;
+      box-shadow: 0 8px 25px #e9a84d30;
     }
 
-    .btn-gold {
+    .btn-primary:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 35px #e9a84d50;
+    }
+
+    .btn-outline {
+      border: 1px solid #ffffff35;
+      color: white;
+    }
+
+    .btn-outline:hover {
+      background: #ffffff15;
+    }
+
+    /* IMAGEN 3D DE PORTADA */
+
+    .hero-visual {
+      position: relative;
+      perspective: 1000px;
+      min-height: 520px;
+      display: grid;
+      place-items: center;
+    }
+
+    .hero-orbit {
+      position: absolute;
+      width: 390px;
+      height: 390px;
+      border: 1px solid #f2c07850;
+      border-radius: 50%;
+      transform: rotateX(65deg) rotateZ(-20deg);
+      animation: orbit 12s linear infinite;
+    }
+
+    .hero-orbit::before {
+      content: "";
+      position: absolute;
+      width: 13px;
+      height: 13px;
+      border-radius: 50%;
       background: var(--gold);
-      color: var(--chocolate);
+      top: 50px;
+      left: 30px;
+      box-shadow: 0 0 25px var(--gold);
     }
 
-    section {
-      padding: 75px 8%;
+    .hero-image {
+      position: relative;
+      width: 90%;
+      max-width: 460px;
+      aspect-ratio: 1 / 1;
+      transform-style: preserve-3d;
+      animation: float 5s ease-in-out infinite;
     }
 
-    .section-title {
-      text-align: center;
-      margin-bottom: 40px;
+    .hero-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 10px solid #f2c07820;
+      box-shadow:
+        0 35px 80px #0009,
+        0 0 0 1px #f2c07880,
+        0 0 70px #d9954540;
     }
 
-    .section-title h2 {
-      font-size: 36px;
-      margin: 10px 0;
+    .hero-image::after {
+      content: "";
+      position: absolute;
+      inset: 15px;
+      border-radius: 50%;
+      border: 1px solid #ffffff45;
+      pointer-events: none;
     }
 
-    .section-title p {
-      color: #806657;
+    .floating-label {
+      position: absolute;
+      bottom: 70px;
+      left: 0;
+      padding: 18px 24px;
+      border: 1px solid #ffffff25;
+      background: #ffffff12;
+      backdrop-filter: blur(15px);
+      border-radius: 15px;
+      box-shadow: 0 15px 40px #0005;
+      transform: translateZ(50px);
     }
 
-    .products {
+    .floating-label strong {
+      display: block;
+      color: var(--gold);
+      font-size: 20px;
+    }
+
+    .floating-label span {
+      font-size: 12px;
+      color: #e8d5c3;
+    }
+
+    /* SECCIÓN DE MARCA */
+
+    .intro {
+      padding: 75px 0;
+      border-top: 1px solid #ffffff12;
+      border-bottom: 1px solid #ffffff12;
+      background: #24110b;
+    }
+
+    .intro-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 25px;
+      text-align: center;
     }
 
-    .product {
-      background: white;
-      border-radius: 18px;
-      overflow: hidden;
-      box-shadow: 0 5px 20px #4b261c12;
-      transition: .3s;
+    .intro-item {
+      padding: 15px;
     }
 
-    .product:hover {
-      transform: translateY(-7px);
-      box-shadow: 0 12px 30px #4b261c20;
+    .intro-item .icon {
+      font-size: 28px;
+      margin-bottom: 15px;
     }
 
-    .product img {
-      width: 100%;
-      height: 240px;
-      object-fit: cover;
-      display: block;
-    }
-
-    .product-info {
-      padding: 22px;
-    }
-
-    .product h3 {
+    .intro-item h3 {
       font-size: 21px;
       margin-bottom: 8px;
     }
 
-    .product p {
-      color: #806657;
-      margin-bottom: 15px;
+    .intro-item p {
+      font-size: 13px;
+      color: #c3a794;
     }
 
-    .price {
-      font-size: 21px;
-      font-weight: bold;
-      color: #a36d2e;
-      margin-bottom: 15px;
+    /* PRODUCTOS */
+
+    .products-section {
+      padding: 110px 0;
+      background:
+        radial-gradient(ellipse at 50% 0%, #4a2515 0%, transparent 50%),
+        var(--dark);
     }
 
-    .product .btn {
-      width: 100%;
+    .section-heading {
       text-align: center;
+      margin-bottom: 55px;
     }
 
-    .about {
-      background: #f0e0ce;
-      text-align: center;
+    .section-heading h2 {
+      font-size: clamp(35px, 5vw, 52px);
+      margin: 15px 0;
     }
 
-    .about p {
-      max-width: 700px;
-      margin: 15px auto 25px;
-      color: #735748;
+    .section-heading p {
+      color: #c3a794;
+      font-size: 15px;
     }
 
-    .delivery {
+    .products-grid {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 35px;
-      align-items: center;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+      perspective: 1200px;
     }
 
-    .delivery img {
+    .product-card {
+      background: linear-gradient(145deg, #382016, #24110b);
+      border: 1px solid #ffffff12;
+      border-radius: 22px;
+      overflow: hidden;
+      transition: transform .4s, box-shadow .4s;
+      transform-style: preserve-3d;
+      box-shadow: 0 15px 35px #0003;
+    }
+
+    .product-card:hover {
+      transform: translateY(-12px) rotateX(2deg) rotateY(-2deg);
+      box-shadow: 0 30px 60px #0007;
+      border-color: #f2c07865;
+    }
+
+    .product-image {
+      position: relative;
+      height: 290px;
+      overflow: hidden;
+      background: #32170f;
+    }
+
+    .product-image img {
       width: 100%;
-      height: 320px;
+      height: 100%;
       object-fit: cover;
-      border-radius: 20px;
+      transition: transform .7s;
     }
 
-    .delivery h2 {
-      font-size: 34px;
-      margin-bottom: 15px;
+    .product-card:hover .product-image img {
+      transform: scale(1.12);
     }
 
-    .delivery p {
-      margin-bottom: 20px;
-      color: #806657;
+    .product-badge {
+      position: absolute;
+      top: 18px;
+      left: 18px;
+      padding: 8px 13px;
+      border-radius: 30px;
+      background: #f2c078;
+      color: #2b130b;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .product-info {
+      padding: 25px;
+    }
+
+    .product-info h3 {
+      font-size: 25px;
+      margin-bottom: 12px;
+    }
+
+    .product-info p {
+      color: #c3a794;
+      font-size: 13px;
+      line-height: 1.8;
+      min-height: 70px;
+    }
+
+    .product-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 22px;
+    }
+
+    .product-price {
+      color: var(--gold);
+      font-size: 18px;
+      font-weight: 700;
+    }
+
+    .order-btn {
+      border: 1px solid #f2c07880;
+      background: transparent;
+      color: var(--gold);
+      padding: 10px 14px;
+      border-radius: 25px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: .3s;
+    }
+
+    .order-btn:hover {
+      background: var(--gold);
+      color: var(--dark);
+    }
+
+    /* BANNER */
+
+    .banner {
+      padding: 30px 0 100px;
+    }
+
+    .banner-box {
+      position: relative;
+      min-height: 400px;
+      border-radius: 30px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      padding: 60px;
+      background:
+        linear-gradient(90deg, #1c0c08 0%, #1c0c08dd 40%, #1c0c0830 100%),
+        url("https://images.unsplash.com/photo-1548907040-4d42e3b6c9b8?auto=format&fit=crop&w=1600&q=85") center/cover;
+      border: 1px solid #ffffff15;
+    }
+
+    .banner-content {
+      max-width: 520px;
+    }
+
+    .banner h2 {
+      font-size: clamp(35px, 5vw, 55px);
+      line-height: 1.1;
+      margin: 20px 0;
+    }
+
+    .banner p {
+      color: #e0cbb9;
+      margin-bottom: 25px;
+      line-height: 1.8;
+    }
+
+    /* CONTACTO */
+
+    .contact {
+      text-align: center;
+      padding: 90px 0;
+      background: #2a140c;
+    }
+
+    .contact h2 {
+      font-size: clamp(35px, 5vw, 50px);
+      margin: 20px 0;
+    }
+
+    .contact p {
+      color: #c3a794;
+      margin-bottom: 30px;
     }
 
     footer {
-      background: var(--chocolate);
-      color: white;
-      padding: 35px 8%;
+      padding: 35px 0;
       text-align: center;
+      border-top: 1px solid #ffffff12;
+      color: #bda18d;
+      font-size: 13px;
     }
 
-    footer p {
-      margin: 8px 0;
+    footer .logo {
+      color: white;
+      margin-bottom: 10px;
     }
 
-    .whatsapp-float {
+    /* WHATSAPP */
+
+    .whatsapp {
       position: fixed;
-      bottom: 22px;
-      right: 22px;
-      z-index: 10;
+      z-index: 20;
+      right: 25px;
+      bottom: 25px;
+      width: 62px;
+      height: 62px;
+      display: grid;
+      place-items: center;
       background: #25d366;
       color: white;
-      padding: 15px 20px;
-      border-radius: 40px;
-      text-decoration: none;
-      font-weight: bold;
-      box-shadow: 0 5px 20px #0003;
+      border-radius: 50%;
+      font-size: 28px;
+      box-shadow: 0 8px 30px #25d36655;
+      transition: .3s;
     }
 
-    @media (max-width: 850px) {
-      .hero,
-      .delivery {
+    .whatsapp:hover {
+      transform: scale(1.12);
+    }
+
+    /* ANIMACIONES */
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0) rotateY(-5deg); }
+      50% { transform: translateY(-18px) rotateY(5deg); }
+    }
+
+    @keyframes orbit {
+      from { transform: rotateX(65deg) rotateZ(0deg); }
+      to { transform: rotateX(65deg) rotateZ(360deg); }
+    }
+
+    @keyframes appear {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* CELULARES Y TABLETS */
+
+    @media (max-width: 900px) {
+      .hero-content {
         grid-template-columns: 1fr;
-      }
-
-      .products {
-        grid-template-columns: repeat(2, 1fr);
-      }
-
-      .hero img {
-        height: 300px;
-      }
-    }
-
-    @media (max-width: 550px) {
-      header {
-        justify-content: center;
         text-align: center;
       }
 
-      nav {
+      .hero-text p {
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .buttons {
         justify-content: center;
+      }
+
+      .hero-visual {
+        min-height: 450px;
+      }
+
+      .hero-image {
+        max-width: 370px;
+      }
+
+      .floating-label {
+        left: 5%;
+        bottom: 30px;
+      }
+
+      .products-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .nav-links {
+        gap: 15px;
+      }
+    }
+
+    @media (max-width: 600px) {
+      header {
+        padding: 18px 0;
+      }
+
+      .navbar {
+        flex-direction: column;
+        gap: 15px;
+      }
+
+      .nav-links {
+        gap: 15px;
         flex-wrap: wrap;
-        gap: 12px;
+        justify-content: center;
+        font-size: 12px;
       }
 
-      .products {
-        grid-template-columns: 1fr;
-      }
-
-      section {
-        padding: 55px 6%;
+      .nav-button {
+        display: none;
       }
 
       .hero {
-        padding: 55px 6%;
+        min-height: auto;
       }
 
-      .section-title h2 {
-        font-size: 29px;
+      .hero-content {
+        padding-top: 150px;
+        padding-bottom: 45px;
+      }
+
+      .hero h1 {
+        font-size: 45px;
+      }
+
+      .hero-visual {
+        min-height: 350px;
+      }
+
+      .hero-image {
+        max-width: 300px;
+      }
+
+      .hero-orbit {
+        width: 290px;
+        height: 290px;
+      }
+
+      .floating-label {
+        bottom: 10px;
+        padding: 12px 16px;
+      }
+
+      .intro-grid {
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+
+      .products-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .product-image {
+        height: 260px;
+      }
+
+      .banner-box {
+        padding: 35px 25px;
+        min-height: 450px;
+        background-position: center;
+      }
+
+      .banner h2 {
+        font-size: 38px;
+      }
+
+      .whatsapp {
+        width: 55px;
+        height: 55px;
+        right: 16px;
+        bottom: 16px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
       }
     }
   </style>
@@ -306,184 +704,303 @@
 <body>
 
   <header>
-    <div class="logo">Cristian <span>Chicotejas</span></div>
+    <div class="container navbar">
+      <a href="#inicio" class="logo">
+        Cristian <span>Chicotejas.</span>
+      </a>
 
-    <nav>
-      <a href="#inicio">Inicio</a>
-      <a href="#productos">Productos</a>
-      <a href="#nosotros">Nosotros</a>
-      <a href="#contacto">Contacto</a>
-    </nav>
+      <nav class="nav-links">
+        <a href="#inicio">Inicio</a>
+        <a href="#productos">Productos</a>
+        <a href="#nosotros">Nosotros</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
+
+      <a class="nav-button" href="#productos">Ver catálogo ↗</a>
+    </div>
   </header>
 
   <main>
+
+    <!-- PORTADA PRINCIPAL -->
+
     <section class="hero" id="inicio">
-      <div>
-        <span class="tag">Un dulce momento</span>
+      <div class="container hero-content">
 
-        <h1>Un sabor que se queda contigo.</h1>
+        <div class="hero-text">
+          <div class="eyebrow">Un mundo de dulces sensaciones</div>
+
+          <h1>
+            El placer de un dulce
+            <span>momento.</span>
+          </h1>
+
+          <p>
+            Descubre nuestras deliciosas chicotejas artesanales.
+            Pequeños detalles que se convierten en grandes momentos
+            para compartir con quienes más quieres.
+          </p>
+
+          <div class="buttons">
+            <a href="#productos" class="btn btn-primary">
+              Descubrir sabores <span>↗</span>
+            </a>
+
+            <a href="#nosotros" class="btn btn-outline">
+              Nuestra historia
+            </a>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="hero-orbit"></div>
+
+          <div class="hero-image">
+            <img
+              src="https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&w=1000&q=90"
+              alt="Chocolates artesanales de aspecto delicioso">
+          </div>
+
+          <div class="floating-label">
+            <strong>Hecho con cariño</strong>
+            <span>Un detalle para cada ocasión</span>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- BENEFICIOS -->
+
+    <section class="intro" id="nosotros">
+      <div class="container intro-grid">
+
+        <div class="intro-item">
+          <div class="icon">🍫</div>
+          <h3>Un sabor especial</h3>
+          <p>Dulces momentos para disfrutar y compartir.</p>
+        </div>
+
+        <div class="intro-item">
+          <div class="icon">🎁</div>
+          <h3>Regalos con cariño</h3>
+          <p>Detalles dulces para sorprender a alguien especial.</p>
+        </div>
+
+        <div class="intro-item">
+          <div class="icon">🛵</div>
+          <h3>Pedidos sencillos</h3>
+          <p>Consulta nuestros productos y coordina tu entrega.</p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- CATÁLOGO -->
+
+    <section class="products-section" id="productos">
+      <div class="container">
+
+        <div class="section-heading">
+          <div class="eyebrow">Una tentación irresistible</div>
+          <h2>Nuestros favoritos</h2>
+          <p>Descubre ese sabor que hará especial tu día.</p>
+        </div>
+
+        <div class="products-grid">
+
+          <article class="product-card">
+            <div class="product-image">
+              <img
+                src="https://images.unsplash.com/photo-1511381939415-e44015466834?auto=format&fit=crop&w=900&q=85"
+                alt="Chocolates artesanales"
+                loading="lazy">
+              <span class="product-badge">Favorito</span>
+            </div>
+
+            <div class="product-info">
+              <h3>Chicotejas clásicas</h3>
+              <p>
+                Una deliciosa opción para disfrutar de un momento dulce
+                o compartir con tus personas favoritas.
+              </p>
+
+              <div class="product-bottom">
+                <span class="product-price">Consultar precio</span>
+                <button class="order-btn" onclick="pedir('Chicotejas clásicas')">
+                  Pedir ↗
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <article class="product-card">
+            <div class="product-image">
+              <img
+                src="https://images.unsplash.com/photo-1548907040-4d42e3b6c9b8?auto=format&fit=crop&w=900&q=85"
+                alt="Chocolate relleno"
+                loading="lazy">
+              <span class="product-badge">Especial</span>
+            </div>
+
+            <div class="product-info">
+              <h3>Chicotejas rellenas</h3>
+              <p>
+                Una combinación de sabores y texturas para quienes
+                disfrutan de un dulce especial.
+              </p>
+
+              <div class="product-bottom">
+                <span class="product-price">Consultar precio</span>
+                <button class="order-btn" onclick="pedir('Chicotejas rellenas')">
+                  Pedir ↗
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <article class="product-card">
+            <div class="product-image">
+              <img
+                src="https://images.unsplash.com/photo-1481391319762-47dff72954d9?auto=format&fit=crop&w=900&q=85"
+                alt="Caja de chocolates para regalar"
+                loading="lazy">
+              <span class="product-badge">Para regalar</span>
+            </div>
+
+            <div class="product-info">
+              <h3>Chicotejas para regalar</h3>
+              <p>
+                Una presentación especial para cumpleaños,
+                aniversarios y momentos inolvidables.
+              </p>
+
+              <div class="product-bottom">
+                <span class="product-price">Consultar precio</span>
+                <button class="order-btn" onclick="pedir('Chicotejas para regalar')">
+                  Pedir ↗
+                </button>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- BANNER DE REGALO -->
+
+    <section class="banner">
+      <div class="container">
+        <div class="banner-box">
+
+          <div class="banner-content">
+            <div class="eyebrow">Un detalle inolvidable</div>
+
+            <h2>Los mejores momentos tienen un dulce sabor.</h2>
+
+            <p>
+              Sorprende a esa persona especial con un detalle
+              preparado para compartir felicidad.
+            </p>
+
+            <a href="#contacto" class="btn btn-primary">
+              Quiero hacer un pedido ↗
+            </a>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACTO -->
+
+    <section class="contact" id="contacto">
+      <div class="container">
+        <div class="eyebrow">Tu próximo antojo comienza aquí</div>
+
+        <h2>¿Listo para algo delicioso?</h2>
 
         <p>
-          Descubre nuestras deliciosas chicotejas artesanales,
-          preparadas con cariño para compartir momentos especiales.
+          Escríbenos para consultar nuestros sabores,
+          precios y opciones de entrega.
         </p>
 
-        <a href="#productos" class="btn">Descubrir sabores</a>
-        <a href="#contacto" class="btn btn-gold">Hacer un pedido</a>
-      </div>
-
-      <img
-        src="https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&w=1000&q=85"
-        alt="Deliciosos chocolates artesanales">
-    </section>
-
-    <section id="productos">
-      <div class="section-title">
-        <span class="tag">Nuestro pequeño universo</span>
-        <h2>Elige tu dulce favorito</h2>
-        <p>Un detalle especial para compartir o regalar.</p>
-      </div>
-
-      <div class="products">
-
-        <article class="product">
-          <img
-            src="https://images.unsplash.com/photo-1511381939415-e44015466834?auto=format&fit=crop&w=800&q=85"
-            alt="Chocolates artesanales"
-            loading="lazy">
-
-          <div class="product-info">
-            <h3>Chicotejas de chocolate</h3>
-            <p>Deliciosa cobertura de chocolate para disfrutar en cualquier momento.</p>
-            <div class="price">Consultar precio</div>
-
-            <button class="btn" onclick="pedir('Chicotejas de chocolate')">
-              Pedir por WhatsApp
-            </button>
-          </div>
-        </article>
-
-        <article class="product">
-          <img
-            src="https://images.unsplash.com/photo-1548907040-4d42e3b6c9b8?auto=format&fit=crop&w=800&q=85"
-            alt="Chocolates con relleno"
-            loading="lazy">
-
-          <div class="product-info">
-            <h3>Chicotejas rellenas</h3>
-            <p>Una combinación dulce y deliciosa con un relleno irresistible.</p>
-            <div class="price">Consultar precio</div>
-
-            <button class="btn" onclick="pedir('Chicotejas rellenas')">
-              Pedir por WhatsApp
-            </button>
-          </div>
-        </article>
-
-        <article class="product">
-          <img
-            src="https://images.unsplash.com/photo-1481391319762-47dff72954d9?auto=format&fit=crop&w=800&q=85"
-            alt="Caja de chocolates para regalar"
-            loading="lazy">
-
-          <div class="product-info">
-            <h3>Caja para regalar</h3>
-            <p>Un hermoso detalle para cumpleaños, aniversarios y ocasiones especiales.</p>
-            <div class="price">Consultar precio</div>
-
-            <button class="btn" onclick="pedir('Caja de chicotejas para regalar')">
-              Pedir por WhatsApp
-            </button>
-          </div>
-        </article>
-
+        <a
+          href="https://wa.me/51927411308"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-primary">
+          <span>WhatsApp</span>
+          <span>↗</span>
+        </a>
       </div>
     </section>
 
-    <section class="about" id="nosotros">
-      <span class="tag">Hecho con cariño</span>
-      <h2>Una historia con sabor a hogar</h2>
-
-      <p>
-        En Cristian Chicotejas queremos compartir el sabor de los dulces
-        artesanales. Cada detalle está pensado para ofrecerte una
-        experiencia dulce, especial y llena de cariño.
-      </p>
-
-      <a href="#contacto" class="btn">Conócenos por WhatsApp</a>
-    </section>
-
-    <section class="delivery">
-      <img
-        src="https://images.unsplash.com/photo-1549465220-1a8b9238cd48?auto=format&fit=crop&w=1000&q=85"
-        alt="Regalo especial preparado con cariño"
-        loading="lazy">
-
-      <div>
-        <span class="tag">Hecho para llegar</span>
-        <h2>Tu próximo momento dulce está en camino.</h2>
-
-        <p>
-          Realiza tu pedido por WhatsApp y coordinamos contigo
-          la entrega o el recojo de tus chicotejas.
-        </p>
-
-        <p>
-          <strong>Delivery:</strong> consulta la cobertura y tarifa
-          antes de confirmar tu pedido.
-        </p>
-
-        <a href="#contacto" class="btn">Coordinar mi pedido</a>
-      </div>
-    </section>
-
-    <section class="about" id="contacto">
-      <span class="tag">Estamos para ayudarte</span>
-      <h2>¿Se te antojó algo dulce?</h2>
-
-      <p>
-        Escríbenos y consulta nuestros sabores, precios y opciones
-        para regalar o compartir.
-      </p>
-
-      <a
-        href="https://wa.me/51927411308"
-        target="_blank"
-        rel="noopener noreferrer"
-        class="btn">
-        Contactar por WhatsApp
-      </a>
-    </section>
   </main>
 
   <footer>
-    <div class="logo" style="color:white">
-      Cristian <span>Chicotejas</span>
+    <div class="container">
+      <div class="logo">Cristian <span>Chicotejas.</span></div>
+      <p>Un mundo de dulces sensaciones.</p>
+      <p>© 2026 Cristian Chicotejas. Todos los derechos reservados.</p>
     </div>
-
-    <p>Un dulce momento, un sabor inolvidable.</p>
-    <p>© 2026 Cristian Chicotejas · Hecho con cariño</p>
   </footer>
 
+  <!-- BOTÓN FLOTANTE DE WHATSAPP -->
+
   <a
-    class="whatsapp-float"
+    class="whatsapp"
     href="https://wa.me/51927411308"
     target="_blank"
     rel="noopener noreferrer"
     aria-label="Contactar por WhatsApp">
-    WhatsApp
+    ☎
   </a>
 
   <script>
     const telefono = "51927411308";
 
     function pedir(producto) {
-      const mensaje = `Hola, Cristian Chicotejas. Me interesa pedir: ${producto}. ¿Me puedes brindar información sobre el precio y la entrega?`;
+      const mensaje =
+        `Hola, Cristian Chicotejas. Me interesa pedir ${producto}. ¿Me puedes brindar información sobre el precio y la entrega?`;
 
-      const enlace = `https://wa.me/${telefono}?text=${encodeURIComponent(mensaje)}`;
+      const enlace =
+        `https://wa.me/${telefono}?text=${encodeURIComponent(mensaje)}`;
 
       window.open(enlace, "_blank");
     }
+
+    // Efecto 3D interactivo en las tarjetas.
+    // Se activa al mover el cursor sobre una tarjeta.
+
+    const tarjetas = document.querySelectorAll(".product-card");
+
+    tarjetas.forEach((tarjeta) => {
+      tarjeta.addEventListener("mousemove", (evento) => {
+        if (window.matchMedia("(max-width: 900px)").matches) {
+          return;
+        }
+
+        const rect = tarjeta.getBoundingClientRect();
+
+        const x = evento.clientX - rect.left;
+        const y = evento.clientY - rect.top;
+
+        const centroX = rect.width / 2;
+        const centroY = rect.height / 2;
+
+        const rotacionX = ((y - centroY) / centroY) * -4;
+        const rotacionY = ((x - centroX) / centroX) * 4;
+
+        tarjeta.style.transform =
+          `perspective(1000px) rotateX(${rotacionX}deg) rotateY(${rotacionY}deg) translateY(-8px)`;
+      });
+
+      tarjeta.addEventListener("mouseleave", () => {
+        tarjeta.style.transform = "";
+      });
+    });
   </script>
 
 </body>
