@@ -5,22 +5,19 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <title>Cristian Chicotejas | Dulces que enamoran</title>
-
-  <meta name="description" content="Descubre las deliciosas chicotejas de Cristian Chicotejas. Regala momentos dulces y realiza tu pedido por WhatsApp.">
+  <title>Cristian Chicotejas | Tienda de dulces</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
 
   <style>
     :root {
-      --dark: #1c0c08;
-      --brown: #3c1c13;
-      --cream: #fff4e5;
-      --gold: #f2c078;
-      --orange: #ff9f43;
-      --white: #fffaf4;
+      --fondo: #180b07;
+      --chocolate: #32150d;
+      --marron: #4b2618;
+      --dorado: #f4c77e;
+      --crema: #fff5e8;
+      --verde: #25d366;
     }
 
     * {
@@ -34,10 +31,18 @@
     }
 
     body {
-      background: var(--dark);
-      color: var(--white);
+      background: var(--fondo);
+      color: var(--crema);
       font-family: "DM Sans", sans-serif;
       overflow-x: hidden;
+    }
+
+    button, input {
+      font: inherit;
+    }
+
+    button, a {
+      -webkit-tap-highlight-color: transparent;
     }
 
     a {
@@ -45,140 +50,146 @@
       text-decoration: none;
     }
 
-    button {
-      font: inherit;
+    img {
+      display: block;
+      max-width: 100%;
     }
 
     .container {
-      width: min(1180px, 90%);
+      width: min(1180px, 92%);
       margin: auto;
     }
 
-    /* NAVEGACIÓN */
+    /* CABECERA */
 
     header {
-      position: absolute;
+      position: sticky;
       top: 0;
-      left: 0;
-      width: 100%;
-      z-index: 10;
-      padding: 25px 0;
+      z-index: 100;
+      background: #180b07ed;
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid #ffffff12;
     }
 
     .navbar {
+      min-height: 82px;
       display: flex;
-      justify-content: space-between;
       align-items: center;
-      gap: 25px;
+      justify-content: space-between;
+      gap: 20px;
     }
 
     .logo {
-      font-size: 24px;
+      font-size: 23px;
       font-weight: 800;
       letter-spacing: -1px;
     }
 
     .logo span {
-      color: var(--gold);
+      color: var(--dorado);
     }
 
-    .nav-links {
+    nav {
       display: flex;
       align-items: center;
-      gap: 30px;
-      color: #f3dfce;
+      gap: 25px;
       font-size: 14px;
+      color: #e4cdbb;
     }
 
-    .nav-links a:hover {
-      color: var(--gold);
+    nav a:hover {
+      color: var(--dorado);
     }
 
-    .nav-button {
-      padding: 12px 22px;
-      background: var(--gold);
-      color: var(--dark);
-      border-radius: 30px;
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .header-btn {
+      padding: 11px 16px;
+      border-radius: 25px;
+      border: 1px solid #ffffff25;
+      background: transparent;
+      color: white;
+      cursor: pointer;
       font-weight: 700;
+      font-size: 13px;
+    }
+
+    .header-btn:hover {
+      border-color: var(--dorado);
+      color: var(--dorado);
+    }
+
+    .cart-btn {
+      background: var(--dorado);
+      color: var(--fondo);
+      border: none;
     }
 
     /* PORTADA */
 
     .hero {
       position: relative;
-      min-height: 780px;
-      display: flex;
-      align-items: center;
       overflow: hidden;
       background:
-        radial-gradient(ellipse at 75% 45%, #63341e 0%, transparent 45%),
-        linear-gradient(120deg, #1c0c08, #32170f 65%, #1c0c08);
+        radial-gradient(ellipse at 75% 45%, #69391e 0%, transparent 43%),
+        linear-gradient(125deg, #180b07, #3a1b0f 65%, #180b07);
     }
 
     .hero::before {
       content: "";
       position: absolute;
-      width: 500px;
-      height: 500px;
-      border: 1px solid #f2c07822;
+      width: 600px;
+      height: 600px;
+      border: 1px solid #f4c77e24;
       border-radius: 50%;
-      right: -100px;
-      top: 100px;
-      box-shadow:
-        0 0 0 60px #f2c07808,
-        0 0 0 120px #f2c07805;
+      right: -180px;
+      top: 40px;
+      box-shadow: 0 0 0 60px #f4c77e08,
+                  0 0 0 120px #f4c77e05;
     }
 
     .hero-content {
       position: relative;
       z-index: 2;
+      min-height: 690px;
       display: grid;
       grid-template-columns: 1fr 1fr;
       align-items: center;
-      gap: 40px;
-      padding-top: 100px;
-    }
-
-    .hero-text {
-      animation: appear 1s ease both;
+      gap: 35px;
+      padding: 65px 0;
     }
 
     .eyebrow {
-      color: var(--gold);
-      text-transform: uppercase;
-      letter-spacing: 4px;
+      color: var(--dorado);
       font-size: 12px;
-      font-weight: 700;
-    }
-
-    h1, h2, h3 {
-      font-family: "Playfair Display", serif;
+      font-weight: 800;
+      letter-spacing: 4px;
+      text-transform: uppercase;
     }
 
     .hero h1 {
-      font-size: clamp(44px, 6vw, 78px);
+      font-family: "Playfair Display", serif;
+      font-size: clamp(45px, 6vw, 78px);
       line-height: 1.05;
       margin: 25px 0;
       letter-spacing: -2px;
     }
 
     .hero h1 span {
-      color: var(--gold);
+      color: var(--dorado);
       font-style: italic;
     }
 
-    .hero-text p {
-      max-width: 450px;
-      color: #d5bca8;
-      font-size: 17px;
+    .hero p {
+      max-width: 490px;
+      color: #d9c0ad;
+      font-size: 16px;
       line-height: 1.9;
       margin-bottom: 30px;
-    }
-
-    .buttons {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 15px;
     }
 
     .btn {
@@ -186,342 +197,495 @@
       align-items: center;
       justify-content: center;
       gap: 10px;
-      padding: 15px 25px;
+      padding: 15px 24px;
       border-radius: 40px;
-      font-size: 14px;
-      font-weight: 700;
-      transition: .3s;
-      cursor: pointer;
-      border: none;
-    }
-
-    .btn-primary {
-      background: linear-gradient(135deg, #ffe0a1, #e9a84d);
+      background: linear-gradient(135deg, #ffe3a9, #e9ad51);
       color: #2b130b;
-      box-shadow: 0 8px 25px #e9a84d30;
+      border: none;
+      font-weight: 800;
+      font-size: 14px;
+      cursor: pointer;
+      transition: .3s;
     }
 
-    .btn-primary:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 12px 35px #e9a84d50;
+    .btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 30px #e9ad5140;
     }
 
     .btn-outline {
+      background: transparent;
       border: 1px solid #ffffff35;
       color: white;
+      margin-left: 8px;
     }
-
-    .btn-outline:hover {
-      background: #ffffff15;
-    }
-
-    /* IMAGEN 3D DE PORTADA */
 
     .hero-visual {
       position: relative;
-      perspective: 1000px;
-      min-height: 520px;
+      min-height: 480px;
       display: grid;
       place-items: center;
+      perspective: 1200px;
     }
 
     .hero-orbit {
       position: absolute;
-      width: 390px;
-      height: 390px;
-      border: 1px solid #f2c07850;
+      width: 430px;
+      height: 430px;
+      border: 1px solid #f4c77e45;
       border-radius: 50%;
-      transform: rotateX(65deg) rotateZ(-20deg);
-      animation: orbit 12s linear infinite;
+      transform: rotateX(65deg);
+      animation: orbit 18s linear infinite;
     }
 
-    .hero-orbit::before {
+    .hero-orbit::after {
       content: "";
       position: absolute;
-      width: 13px;
-      height: 13px;
+      width: 15px;
+      height: 15px;
+      background: var(--dorado);
       border-radius: 50%;
-      background: var(--gold);
-      top: 50px;
-      left: 30px;
-      box-shadow: 0 0 25px var(--gold);
+      top: 40px;
+      left: 60px;
+      box-shadow: 0 0 30px var(--dorado);
     }
 
-    .hero-image {
-      position: relative;
+    .hero-photo {
       width: 90%;
-      max-width: 460px;
-      aspect-ratio: 1 / 1;
+      max-width: 450px;
+      aspect-ratio: 1;
+      position: relative;
       transform-style: preserve-3d;
-      animation: float 5s ease-in-out infinite;
+      animation: floating 5s ease-in-out infinite;
     }
 
-    .hero-image img {
+    .hero-photo img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       border-radius: 50%;
-      border: 10px solid #f2c07820;
-      box-shadow:
-        0 35px 80px #0009,
-        0 0 0 1px #f2c07880,
-        0 0 70px #d9954540;
+      border: 10px solid #f4c77e22;
+      box-shadow: 0 35px 80px #0009,
+                  0 0 0 1px #f4c77e70,
+                  0 0 80px #e9ad5130;
     }
 
-    .hero-image::after {
-      content: "";
+    .hero-label {
       position: absolute;
-      inset: 15px;
-      border-radius: 50%;
-      border: 1px solid #ffffff45;
-      pointer-events: none;
-    }
-
-    .floating-label {
-      position: absolute;
-      bottom: 70px;
+      bottom: 40px;
       left: 0;
-      padding: 18px 24px;
-      border: 1px solid #ffffff25;
+      padding: 17px 23px;
       background: #ffffff12;
       backdrop-filter: blur(15px);
-      border-radius: 15px;
+      border: 1px solid #ffffff25;
+      border-radius: 16px;
       box-shadow: 0 15px 40px #0005;
-      transform: translateZ(50px);
     }
 
-    .floating-label strong {
+    .hero-label strong {
       display: block;
-      color: var(--gold);
-      font-size: 20px;
+      color: var(--dorado);
+      font-size: 18px;
     }
 
-    .floating-label span {
+    .hero-label span {
       font-size: 12px;
-      color: #e8d5c3;
+      color: #e4cdbb;
     }
 
-    /* SECCIÓN DE MARCA */
+    /* BARRA INFORMATIVA */
 
-    .intro {
-      padding: 75px 0;
-      border-top: 1px solid #ffffff12;
-      border-bottom: 1px solid #ffffff12;
-      background: #24110b;
+    .benefits {
+      padding: 35px 0;
+      background: #261109;
+      border-top: 1px solid #ffffff10;
+      border-bottom: 1px solid #ffffff10;
     }
 
-    .intro-grid {
+    .benefits-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 25px;
       text-align: center;
     }
 
-    .intro-item {
-      padding: 15px;
+    .benefit {
+      padding: 10px;
     }
 
-    .intro-item .icon {
-      font-size: 28px;
-      margin-bottom: 15px;
+    .benefit .icon {
+      font-size: 27px;
+      margin-bottom: 10px;
     }
 
-    .intro-item h3 {
-      font-size: 21px;
-      margin-bottom: 8px;
+    .benefit h3 {
+      font-size: 15px;
+      margin-bottom: 5px;
     }
 
-    .intro-item p {
-      font-size: 13px;
-      color: #c3a794;
+    .benefit p {
+      color: #c7aa94;
+      font-size: 12px;
     }
 
-    /* PRODUCTOS */
+    /* CATÁLOGO */
 
-    .products-section {
-      padding: 110px 0;
+    .catalog {
+      padding: 100px 0;
       background:
-        radial-gradient(ellipse at 50% 0%, #4a2515 0%, transparent 50%),
-        var(--dark);
+        radial-gradient(ellipse at 50% 0%, #432214 0%, transparent 50%),
+        var(--fondo);
     }
 
-    .section-heading {
+    .section-title {
       text-align: center;
-      margin-bottom: 55px;
+      margin-bottom: 45px;
     }
 
-    .section-heading h2 {
-      font-size: clamp(35px, 5vw, 52px);
+    .section-title h2 {
+      font-family: "Playfair Display", serif;
+      font-size: clamp(35px, 5vw, 53px);
       margin: 15px 0;
     }
 
-    .section-heading p {
-      color: #c3a794;
-      font-size: 15px;
+    .section-title p {
+      color: #c7aa94;
+      font-size: 14px;
     }
 
-    .products-grid {
+    .filters {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 40px;
+    }
+
+    .filter {
+      padding: 10px 18px;
+      border: 1px solid #ffffff20;
+      border-radius: 25px;
+      background: transparent;
+      color: #e5cdbb;
+      cursor: pointer;
+      font-size: 13px;
+      transition: .3s;
+    }
+
+    .filter:hover,
+    .filter.active {
+      background: var(--dorado);
+      color: var(--fondo);
+      border-color: var(--dorado);
+    }
+
+    .products {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 28px;
+      gap: 25px;
       perspective: 1200px;
     }
 
-    .product-card {
-      background: linear-gradient(145deg, #382016, #24110b);
+    .product {
+      background: linear-gradient(145deg, #422317, #241009);
       border: 1px solid #ffffff12;
       border-radius: 22px;
       overflow: hidden;
-      transition: transform .4s, box-shadow .4s;
+      box-shadow: 0 15px 35px #0004;
       transform-style: preserve-3d;
-      box-shadow: 0 15px 35px #0003;
+      transition: transform .3s, box-shadow .3s, border-color .3s;
     }
 
-    .product-card:hover {
-      transform: translateY(-12px) rotateX(2deg) rotateY(-2deg);
-      box-shadow: 0 30px 60px #0007;
-      border-color: #f2c07865;
+    .product:hover {
+      box-shadow: 0 30px 60px #0008;
+      border-color: #f4c77e70;
+    }
+
+    .product[hidden] {
+      display: none;
     }
 
     .product-image {
       position: relative;
-      height: 290px;
+      height: 270px;
       overflow: hidden;
-      background: #32170f;
+      background: #3a1b10;
+      isolation: isolate;
     }
 
     .product-image img {
       width: 100%;
       height: 100%;
       object-fit: cover;
-      transition: transform .7s;
+      transition: transform .6s;
     }
 
-    .product-card:hover .product-image img {
+    .product:hover .product-image img {
       transform: scale(1.12);
     }
 
-    .product-badge {
+    .product-image::after {
+      content: "";
       position: absolute;
-      top: 18px;
-      left: 18px;
+      inset: 0;
+      background: linear-gradient(0deg, #180b0780, transparent 55%);
+      pointer-events: none;
+    }
+
+    .badge {
+      position: absolute;
+      top: 15px;
+      left: 15px;
+      z-index: 2;
       padding: 8px 13px;
-      border-radius: 30px;
-      background: #f2c078;
-      color: #2b130b;
-      font-size: 11px;
+      background: var(--dorado);
+      color: var(--fondo);
+      border-radius: 25px;
+      font-size: 10px;
       font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 1px;
     }
 
     .product-info {
-      padding: 25px;
+      padding: 22px;
     }
 
     .product-info h3 {
-      font-size: 25px;
-      margin-bottom: 12px;
+      font-family: "Playfair Display", serif;
+      font-size: 23px;
+      margin-bottom: 9px;
     }
 
     .product-info p {
-      color: #c3a794;
-      font-size: 13px;
+      color: #c7aa94;
+      font-size: 12px;
       line-height: 1.8;
-      min-height: 70px;
+      min-height: 45px;
     }
 
     .product-bottom {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      margin-top: 22px;
+      gap: 10px;
+      margin-top: 20px;
     }
 
-    .product-price {
-      color: var(--gold);
-      font-size: 18px;
-      font-weight: 700;
+    .price {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--dorado);
     }
 
-    .order-btn {
-      border: 1px solid #f2c07880;
-      background: transparent;
-      color: var(--gold);
-      padding: 10px 14px;
+    .add-btn {
+      padding: 11px 15px;
+      border: 1px solid #f4c77e80;
       border-radius: 25px;
-      font-size: 12px;
-      font-weight: 700;
+      background: transparent;
+      color: var(--dorado);
       cursor: pointer;
+      font-size: 12px;
+      font-weight: 800;
       transition: .3s;
     }
 
-    .order-btn:hover {
-      background: var(--gold);
-      color: var(--dark);
+    .add-btn:hover {
+      background: var(--dorado);
+      color: var(--fondo);
     }
 
-    /* BANNER */
+    /* CARRITO */
 
-    .banner {
-      padding: 30px 0 100px;
+    .cart-section {
+      padding: 80px 0;
+      background: #241109;
     }
 
-    .banner-box {
-      position: relative;
-      min-height: 400px;
-      border-radius: 30px;
-      overflow: hidden;
+    .cart-box {
+      max-width: 850px;
+      margin: auto;
+      padding: 30px;
+      border: 1px solid #ffffff18;
+      border-radius: 24px;
+      background: #ffffff05;
+    }
+
+    .cart-box h2 {
+      font-family: "Playfair Display", serif;
+      font-size: 32px;
+      margin-bottom: 25px;
+    }
+
+    .cart-item {
       display: flex;
       align-items: center;
-      padding: 60px;
+      justify-content: space-between;
+      gap: 15px;
+      padding: 17px 0;
+      border-bottom: 1px solid #ffffff15;
+    }
+
+    .cart-item strong {
+      display: block;
+      font-size: 14px;
+    }
+
+    .cart-item small {
+      color: #c7aa94;
+    }
+
+    .quantity {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .quantity button {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: 1px solid #ffffff30;
+      background: transparent;
+      color: white;
+      cursor: pointer;
+    }
+
+    .cart-total {
+      display: flex;
+      justify-content: space-between;
+      font-size: 20px;
+      font-weight: 800;
+      margin: 25px 0;
+    }
+
+    .cart-total span {
+      color: var(--dorado);
+    }
+
+    .empty-cart {
+      color: #c7aa94;
+      padding: 15px 0;
+    }
+
+    /* REGISTRO */
+
+    .register-section {
+      padding: 100px 0;
       background:
-        linear-gradient(90deg, #1c0c08 0%, #1c0c08dd 40%, #1c0c0830 100%),
-        url("https://images.unsplash.com/photo-1548907040-4d42e3b6c9b8?auto=format&fit=crop&w=1600&q=85") center/cover;
-      border: 1px solid #ffffff15;
+        radial-gradient(ellipse at 90% 50%, #4a2515 0%, transparent 45%),
+        var(--fondo);
     }
 
-    .banner-content {
-      max-width: 520px;
+    .register-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 50px;
+      align-items: center;
     }
 
-    .banner h2 {
-      font-size: clamp(35px, 5vw, 55px);
-      line-height: 1.1;
+    .register-info h2 {
+      font-family: "Playfair Display", serif;
+      font-size: clamp(35px, 5vw, 50px);
+      line-height: 1.15;
       margin: 20px 0;
     }
 
-    .banner p {
-      color: #e0cbb9;
+    .register-info p {
+      color: #c7aa94;
+      line-height: 1.9;
+      font-size: 14px;
+    }
+
+    .register-card {
+      background: #ffffff08;
+      border: 1px solid #ffffff18;
+      border-radius: 25px;
+      padding: 35px;
+      box-shadow: 0 20px 60px #0004;
+    }
+
+    .register-card h3 {
+      font-family: "Playfair Display", serif;
+      font-size: 28px;
+      margin-bottom: 10px;
+    }
+
+    .register-card > p {
+      color: #c7aa94;
+      font-size: 13px;
       margin-bottom: 25px;
-      line-height: 1.8;
+    }
+
+    .field {
+      margin-bottom: 17px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: #e8d4c3;
+    }
+
+    .field input {
+      width: 100%;
+      padding: 14px 15px;
+      background: #ffffff08;
+      border: 1px solid #ffffff25;
+      border-radius: 12px;
+      color: white;
+      outline: none;
+      transition: .3s;
+    }
+
+    .field input:focus {
+      border-color: var(--dorado);
+      box-shadow: 0 0 0 3px #f4c77e15;
+    }
+
+    .field input::placeholder {
+      color: #927967;
+    }
+
+    .register-card .btn {
+      width: 100%;
+      margin-top: 5px;
+    }
+
+    .register-message {
+      font-size: 13px;
+      margin-top: 15px;
+      line-height: 1.6;
+      color: var(--dorado);
     }
 
     /* CONTACTO */
 
     .contact {
-      text-align: center;
       padding: 90px 0;
-      background: #2a140c;
+      background: #32170e;
+      text-align: center;
     }
 
     .contact h2 {
+      font-family: "Playfair Display", serif;
       font-size: clamp(35px, 5vw, 50px);
       margin: 20px 0;
     }
 
     .contact p {
-      color: #c3a794;
+      color: #d2b9a5;
       margin-bottom: 30px;
     }
 
     footer {
       padding: 35px 0;
       text-align: center;
-      border-top: 1px solid #ffffff12;
       color: #bda18d;
-      font-size: 13px;
+      font-size: 12px;
+      border-top: 1px solid #ffffff12;
     }
 
     footer .logo {
@@ -529,113 +693,100 @@
       margin-bottom: 10px;
     }
 
-    /* WHATSAPP */
-
     .whatsapp {
       position: fixed;
-      z-index: 20;
-      right: 25px;
-      bottom: 25px;
-      width: 62px;
-      height: 62px;
+      right: 22px;
+      bottom: 22px;
+      z-index: 150;
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
       display: grid;
       place-items: center;
-      background: #25d366;
+      background: var(--verde);
       color: white;
-      border-radius: 50%;
-      font-size: 28px;
-      box-shadow: 0 8px 30px #25d36655;
+      font-size: 27px;
+      box-shadow: 0 8px 30px #25d36650;
       transition: .3s;
     }
 
     .whatsapp:hover {
-      transform: scale(1.12);
+      transform: scale(1.1);
     }
 
     /* ANIMACIONES */
 
-    @keyframes float {
-      0%, 100% { transform: translateY(0) rotateY(-5deg); }
-      50% { transform: translateY(-18px) rotateY(5deg); }
+    @keyframes floating {
+      0%, 100% {
+        transform: translateY(0) rotateY(-5deg);
+      }
+      50% {
+        transform: translateY(-17px) rotateY(5deg);
+      }
     }
 
     @keyframes orbit {
-      from { transform: rotateX(65deg) rotateZ(0deg); }
-      to { transform: rotateX(65deg) rotateZ(360deg); }
+      from {
+        transform: rotateX(65deg) rotateZ(0deg);
+      }
+      to {
+        transform: rotateX(65deg) rotateZ(360deg);
+      }
     }
 
-    @keyframes appear {
-      from { opacity: 0; transform: translateY(30px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
+    /* RESPONSIVE */
 
-    /* CELULARES Y TABLETS */
-
-    @media (max-width: 900px) {
+    @media (max-width: 950px) {
       .hero-content {
         grid-template-columns: 1fr;
         text-align: center;
       }
 
-      .hero-text p {
+      .hero p {
         margin-left: auto;
         margin-right: auto;
       }
 
-      .buttons {
-        justify-content: center;
-      }
-
       .hero-visual {
-        min-height: 450px;
+        min-height: 430px;
       }
 
-      .hero-image {
-        max-width: 370px;
-      }
-
-      .floating-label {
-        left: 5%;
-        bottom: 30px;
-      }
-
-      .products-grid {
+      .products {
         grid-template-columns: repeat(2, 1fr);
       }
 
-      .nav-links {
-        gap: 15px;
+      .register-layout {
+        grid-template-columns: 1fr;
       }
     }
 
-    @media (max-width: 600px) {
-      header {
-        padding: 18px 0;
-      }
-
+    @media (max-width: 650px) {
       .navbar {
-        flex-direction: column;
-        gap: 15px;
-      }
-
-      .nav-links {
-        gap: 15px;
         flex-wrap: wrap;
         justify-content: center;
+        padding: 15px 0;
+      }
+
+      nav {
+        order: 3;
+        width: 100%;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 15px;
         font-size: 12px;
       }
 
-      .nav-button {
-        display: none;
+      .logo {
+        font-size: 20px;
       }
 
-      .hero {
-        min-height: auto;
+      .header-btn {
+        padding: 9px 12px;
+        font-size: 11px;
       }
 
       .hero-content {
-        padding-top: 150px;
-        padding-bottom: 45px;
+        padding: 60px 0;
       }
 
       .hero h1 {
@@ -643,59 +794,50 @@
       }
 
       .hero-visual {
-        min-height: 350px;
+        min-height: 330px;
       }
 
-      .hero-image {
+      .hero-photo {
         max-width: 300px;
       }
 
       .hero-orbit {
-        width: 290px;
-        height: 290px;
+        width: 300px;
+        height: 300px;
       }
 
-      .floating-label {
-        bottom: 10px;
-        padding: 12px 16px;
+      .hero-label {
+        bottom: 0;
+        left: 0;
       }
 
-      .intro-grid {
+      .benefits-grid {
         grid-template-columns: 1fr;
         gap: 10px;
       }
 
-      .products-grid {
+      .products {
         grid-template-columns: 1fr;
       }
 
       .product-image {
-        height: 260px;
+        height: 280px;
       }
 
-      .banner-box {
-        padding: 35px 25px;
-        min-height: 450px;
-        background-position: center;
+      .cart-box {
+        padding: 20px;
       }
 
-      .banner h2 {
-        font-size: 38px;
+      .cart-item {
+        flex-wrap: wrap;
       }
 
-      .whatsapp {
-        width: 55px;
-        height: 55px;
-        right: 16px;
-        bottom: 16px;
+      .register-card {
+        padding: 25px 20px;
       }
-    }
 
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
-        animation-duration: 0.01ms !important;
-        animation-iteration-count: 1 !important;
-        scroll-behavior: auto !important;
+      .btn-outline {
+        margin-left: 0;
       }
     }
   </style>
@@ -703,305 +845,749 @@
 
 <body>
 
-  <header>
-    <div class="container navbar">
-      <a href="#inicio" class="logo">
-        Cristian <span>Chicotejas.</span>
-      </a>
+<header>
+  <div class="container navbar">
 
-      <nav class="nav-links">
-        <a href="#inicio">Inicio</a>
-        <a href="#productos">Productos</a>
-        <a href="#nosotros">Nosotros</a>
-        <a href="#contacto">Contacto</a>
-      </nav>
+    <a href="#inicio" class="logo">
+      Cristian <span>Chicotejas.</span>
+    </a>
 
-      <a class="nav-button" href="#productos">Ver catálogo ↗</a>
+    <nav>
+      <a href="#inicio">Inicio</a>
+      <a href="#productos">Sabores</a>
+      <a href="#carrito">Carrito</a>
+      <a href="#registro">Registrarme</a>
+    </nav>
+
+    <div class="header-actions">
+      <button class="header-btn" onclick="irARegistro()">
+        Mi cuenta
+      </button>
+
+      <button class="header-btn cart-btn" onclick="irACarrito()">
+        🛒 <span id="cart-count">0</span>
+      </button>
     </div>
-  </header>
 
-  <main>
+  </div>
+</header>
 
-    <!-- PORTADA PRINCIPAL -->
+<main>
 
-    <section class="hero" id="inicio">
-      <div class="container hero-content">
+  <!-- PORTADA -->
 
-        <div class="hero-text">
-          <div class="eyebrow">Un mundo de dulces sensaciones</div>
+  <section class="hero" id="inicio">
+    <div class="container hero-content">
 
-          <h1>
-            El placer de un dulce
-            <span>momento.</span>
-          </h1>
+      <div>
+        <div class="eyebrow">Una experiencia dulce</div>
 
-          <p>
-            Descubre nuestras deliciosas chicotejas artesanales.
-            Pequeños detalles que se convierten en grandes momentos
-            para compartir con quienes más quieres.
-          </p>
-
-          <div class="buttons">
-            <a href="#productos" class="btn btn-primary">
-              Descubrir sabores <span>↗</span>
-            </a>
-
-            <a href="#nosotros" class="btn btn-outline">
-              Nuestra historia
-            </a>
-          </div>
-        </div>
-
-        <div class="hero-visual">
-          <div class="hero-orbit"></div>
-
-          <div class="hero-image">
-            <img
-              src="https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&w=1000&q=90"
-              alt="Chocolates artesanales de aspecto delicioso">
-          </div>
-
-          <div class="floating-label">
-            <strong>Hecho con cariño</strong>
-            <span>Un detalle para cada ocasión</span>
-          </div>
-        </div>
-
-      </div>
-    </section>
-
-    <!-- BENEFICIOS -->
-
-    <section class="intro" id="nosotros">
-      <div class="container intro-grid">
-
-        <div class="intro-item">
-          <div class="icon">🍫</div>
-          <h3>Un sabor especial</h3>
-          <p>Dulces momentos para disfrutar y compartir.</p>
-        </div>
-
-        <div class="intro-item">
-          <div class="icon">🎁</div>
-          <h3>Regalos con cariño</h3>
-          <p>Detalles dulces para sorprender a alguien especial.</p>
-        </div>
-
-        <div class="intro-item">
-          <div class="icon">🛵</div>
-          <h3>Pedidos sencillos</h3>
-          <p>Consulta nuestros productos y coordina tu entrega.</p>
-        </div>
-
-      </div>
-    </section>
-
-    <!-- CATÁLOGO -->
-
-    <section class="products-section" id="productos">
-      <div class="container">
-
-        <div class="section-heading">
-          <div class="eyebrow">Una tentación irresistible</div>
-          <h2>Nuestros favoritos</h2>
-          <p>Descubre ese sabor que hará especial tu día.</p>
-        </div>
-
-        <div class="products-grid">
-
-          <article class="product-card">
-            <div class="product-image">
-              <img
-                src="https://images.unsplash.com/photo-1511381939415-e44015466834?auto=format&fit=crop&w=900&q=85"
-                alt="Chocolates artesanales"
-                loading="lazy">
-              <span class="product-badge">Favorito</span>
-            </div>
-
-            <div class="product-info">
-              <h3>Chicotejas clásicas</h3>
-              <p>
-                Una deliciosa opción para disfrutar de un momento dulce
-                o compartir con tus personas favoritas.
-              </p>
-
-              <div class="product-bottom">
-                <span class="product-price">Consultar precio</span>
-                <button class="order-btn" onclick="pedir('Chicotejas clásicas')">
-                  Pedir ↗
-                </button>
-              </div>
-            </div>
-          </article>
-
-          <article class="product-card">
-            <div class="product-image">
-              <img
-                src="https://images.unsplash.com/photo-1548907040-4d42e3b6c9b8?auto=format&fit=crop&w=900&q=85"
-                alt="Chocolate relleno"
-                loading="lazy">
-              <span class="product-badge">Especial</span>
-            </div>
-
-            <div class="product-info">
-              <h3>Chicotejas rellenas</h3>
-              <p>
-                Una combinación de sabores y texturas para quienes
-                disfrutan de un dulce especial.
-              </p>
-
-              <div class="product-bottom">
-                <span class="product-price">Consultar precio</span>
-                <button class="order-btn" onclick="pedir('Chicotejas rellenas')">
-                  Pedir ↗
-                </button>
-              </div>
-            </div>
-          </article>
-
-          <article class="product-card">
-            <div class="product-image">
-              <img
-                src="https://images.unsplash.com/photo-1481391319762-47dff72954d9?auto=format&fit=crop&w=900&q=85"
-                alt="Caja de chocolates para regalar"
-                loading="lazy">
-              <span class="product-badge">Para regalar</span>
-            </div>
-
-            <div class="product-info">
-              <h3>Chicotejas para regalar</h3>
-              <p>
-                Una presentación especial para cumpleaños,
-                aniversarios y momentos inolvidables.
-              </p>
-
-              <div class="product-bottom">
-                <span class="product-price">Consultar precio</span>
-                <button class="order-btn" onclick="pedir('Chicotejas para regalar')">
-                  Pedir ↗
-                </button>
-              </div>
-            </div>
-          </article>
-
-        </div>
-      </div>
-    </section>
-
-    <!-- BANNER DE REGALO -->
-
-    <section class="banner">
-      <div class="container">
-        <div class="banner-box">
-
-          <div class="banner-content">
-            <div class="eyebrow">Un detalle inolvidable</div>
-
-            <h2>Los mejores momentos tienen un dulce sabor.</h2>
-
-            <p>
-              Sorprende a esa persona especial con un detalle
-              preparado para compartir felicidad.
-            </p>
-
-            <a href="#contacto" class="btn btn-primary">
-              Quiero hacer un pedido ↗
-            </a>
-          </div>
-
-        </div>
-      </div>
-    </section>
-
-    <!-- CONTACTO -->
-
-    <section class="contact" id="contacto">
-      <div class="container">
-        <div class="eyebrow">Tu próximo antojo comienza aquí</div>
-
-        <h2>¿Listo para algo delicioso?</h2>
+        <h1>
+          Pequeños placeres,
+          <span>grandes momentos.</span>
+        </h1>
 
         <p>
-          Escríbenos para consultar nuestros sabores,
-          precios y opciones de entrega.
+          Descubre el delicioso mundo de Cristian Chicotejas.
+          Sabores irresistibles, presentaciones especiales y
+          dulces momentos para compartir.
         </p>
 
-        <a
-          href="https://wa.me/51927411308"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="btn btn-primary">
-          <span>WhatsApp</span>
-          <span>↗</span>
+        <a href="#productos" class="btn">
+          Descubrir sabores ↗
+        </a>
+
+        <a href="#registro" class="btn btn-outline">
+          Crear mi cuenta
         </a>
       </div>
-    </section>
 
-  </main>
+      <div class="hero-visual">
+        <div class="hero-orbit"></div>
 
-  <footer>
-    <div class="container">
-      <div class="logo">Cristian <span>Chicotejas.</span></div>
-      <p>Un mundo de dulces sensaciones.</p>
-      <p>© 2026 Cristian Chicotejas. Todos los derechos reservados.</p>
+        <div class="hero-photo">
+          <img
+            src="https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&w=1000&q=90"
+            alt="Chocolates artesanales">
+        </div>
+
+        <div class="hero-label">
+          <strong>Hecho con cariño</strong>
+          <span>Un dulce para cada ocasión</span>
+        </div>
+      </div>
+
     </div>
-  </footer>
+  </section>
 
-  <!-- BOTÓN FLOTANTE DE WHATSAPP -->
+  <!-- BENEFICIOS -->
 
-  <a
-    class="whatsapp"
-    href="https://wa.me/51927411308"
-    target="_blank"
-    rel="noopener noreferrer"
-    aria-label="Contactar por WhatsApp">
-    ☎
-  </a>
+  <section class="benefits">
+    <div class="container benefits-grid">
 
-  <script>
-    const telefono = "51927411308";
+      <div class="benefit">
+        <div class="icon">🍫</div>
+        <h3>Sabores irresistibles</h3>
+        <p>Descubre diferentes combinaciones dulces.</p>
+      </div>
 
-    function pedir(producto) {
-      const mensaje =
-        `Hola, Cristian Chicotejas. Me interesa pedir ${producto}. ¿Me puedes brindar información sobre el precio y la entrega?`;
+      <div class="benefit">
+        <div class="icon">🎁</div>
+        <h3>Detalles especiales</h3>
+        <p>Un regalo delicioso para cualquier ocasión.</p>
+      </div>
 
-      const enlace =
-        `https://wa.me/${telefono}?text=${encodeURIComponent(mensaje)}`;
+      <div class="benefit">
+        <div class="icon">🛵</div>
+        <h3>Pedidos por WhatsApp</h3>
+        <p>Consulta precios y coordina tu entrega.</p>
+      </div>
 
-      window.open(enlace, "_blank");
+    </div>
+  </section>
+
+  <!-- CATÁLOGO -->
+
+  <section class="catalog" id="productos">
+    <div class="container">
+
+      <div class="section-title">
+        <div class="eyebrow">Elige tu favorito</div>
+        <h2>Nuestros sabores</h2>
+        <p>Una colección de dulces para enamorar tu paladar.</p>
+      </div>
+
+      <div class="filters">
+        <button class="filter active" onclick="filtrar('todos', this)">Todos</button>
+        <button class="filter" onclick="filtrar('clasicos', this)">Clásicos</button>
+        <button class="filter" onclick="filtrar('especiales', this)">Especiales</button>
+        <button class="filter" onclick="filtrar('premium', this)">Premium</button>
+      </div>
+
+      <div class="products" id="products">
+
+        <!-- PRODUCTO 1 -->
+
+        <article class="product" data-categoria="clasicos">
+          <div class="product-image">
+            <img
+              src="https://images.unsplash.com/photo-1511381939415-e44015466834?auto=format&fit=crop&w=800&q=85"
+              alt="Chicotejas de pecanas"
+              loading="lazy">
+            <span class="badge">Favorito</span>
+          </div>
+
+          <div class="product-info">
+            <h3>Pecanas</h3>
+            <p>Una combinación clásica de chocolate y pecanas para disfrutar en cualquier momento.</p>
+            <div class="product-bottom">
+              <span class="price">S/ 25</span>
+              <button class="add-btn" onclick="agregar(1)">Agregar +</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- PRODUCTO 2 -->
+
+        <article class="product" data-categoria="clasicos">
+          <div class="product-image">
+            <img
+              src="https://images.unsplash.com/photo-1548907040-4d42e3b6c9b8?auto=format&fit=crop&w=800&q=85"
+              alt="Chicotejas de manjar blanco"
+              loading="lazy">
+            <span class="badge">Clásico</span>
+          </div>
+
+          <div class="product-info">
+            <h3>Manjar blanco</h3>
+            <p>El sabor tradicional del manjar blanco combinado con una deliciosa cobertura.</p>
+            <div class="product-bottom">
+              <span class="price">S/ 22</span>
+              <button class="add-btn" onclick="agregar(2)">Agregar +</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- PRODUCTO 3 -->
+
+        <article class="product" data-categoria="clasicos">
+          <div class="product-image">
+            <img
+              src="https://images.unsplash.com/photo-1481391319762-47dff72954d9?auto=format&fit=crop&w=800&q=85"
+              alt="Chicotejas de chocolate"
+              loading="lazy">
+            <span class="badge">Delicioso</span>
+          </div>
+
+          <div class="product-info">
+            <h3>Chocolate</h3>
+            <p>Para los amantes del chocolate, una opción dulce y llena de sabor.</p>
+            <div class="product-bottom">
+              <span class="price">S/ 23</span>
+              <button class="add-btn" onclick="agregar(3)">Agregar +</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- PRODUCTO 4 -->
+
+        <article class="product" data-categoria="especiales">
+          <div class="product-image">
+            <img
+              src="https://images.unsplash.com/photo-1575377427642-087cf684f29d?auto=format&fit=crop&w=800&q=85"
+              alt="Chicotejas de coco"
+              loading="lazy">
+            <span class="badge">Especial</span>
+          </div>
+
+          <div class="product-info">
+            <h3>Coco</h3>
+            <p>Una combinación tropical para quienes disfrutan de los sabores suaves.</p>
+            <div class="product-bottom">
+              <span class="price">S/ 24</span>
+              <button class="add-btn" onclick="agregar(4)">Agregar +</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- PRODUCTO 5 -->
+
+        <article class="product" data-categoria="especiales">
+          <div class="product-image">
+            <img
+              src="https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&w=800&q=85"
+              alt="Chicotejas de lúcuma"
+              loading="lazy">
+            <span class="badge">Peruano</span>
+          </div>
+
+          <div class="product-info">
+            <h3>Lúcuma</h3>
+            <p>Un sabor inspirado en la lúcuma peruana, perfecto para los amantes de los dulces.</p>
+            <div class="product-bottom">
+              <span class="price">S/ 25</span>
+              <button class="add-btn" onclick="agregar(5)">Agregar +</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- PRODUCTO 6 -->
+
+        <article class="product" data-categoria="especiales">
+          <div class="product-image">
+            <img
+              src="https://images.unsplash.com/photo-1511381939415-e44015466834?auto=format&fit=crop&w=800&q=85"
+              alt="Chicotejas de café"
+              loading="lazy">
+            <span class="badge">Aromático</span>
+          </div>
+
+          <div class="product-info">
+            <h3>Café</h3>
+            <p>Una propuesta especial con notas de café para disfrutar con una bebida caliente.</p>
+            <div class="product-bottom">
+              <span class="price">S/ 26</span>
+              <button class="add-btn" onclick="agregar(6)">Agregar +</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- PRODUCTO 7 -->
+
+        <article class="product" data-categoria="premium">
+          <div class="product-image">
+            <img
+              src="https://images.unsplash.com/photo-1548907040-4d42e3b6c9b8?auto=format&fit=crop&w=800&q=85"
+              alt="Chicotejas de maracuyá"
+              loading="lazy">
+            <span class="badge">Premium</span>
+          </div>
+
+          <div class="product-info">
+            <h3>Maracuyá</h3>
+            <p>Un toque frutal y delicioso para quienes prefieren sabores diferentes.</p>
+            <div class="product-bottom">
+              <span class="price">S/ 27</span>
+              <button class="add-btn" onclick="agregar(7)">Agregar +</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- PRODUCTO 8 -->
+
+        <article class="product" data-categoria="premium">
+          <div class="product-image">
+            <img
+              src="https://images.unsplash.com/photo-1481391319762-47dff72954d9?auto=format&fit=crop&w=800&q=85"
+              alt="Chicotejas de fresa"
+              loading="lazy">
+            <span class="badge">Premium</span>
+          </div>
+
+          <div class="product-info">
+            <h3>Fresa</h3>
+            <p>Un sabor dulce y frutal para sorprender a alguien especial.</p>
+            <div class="product-bottom">
+              <span class="price">S/ 27</span>
+              <button class="add-btn" onclick="agregar(8)">Agregar +</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- PRODUCTO 9 -->
+
+        <article class="product" data-categoria="premium">
+          <div class="product-image">
+            <img
+              src="https://images.unsplash.com/photo-1575377427642-087cf684f29d?auto=format&fit=crop&w=800&q=85"
+              alt="Chicotejas de pistacho"
+              loading="lazy">
+            <span class="badge">Exclusivo</span>
+          </div>
+
+          <div class="product-info">
+            <h3>Pistacho</h3>
+            <p>Una combinación especial para quienes buscan un sabor diferente y elegante.</p>
+            <div class="product-bottom">
+              <span class="price">S/ 30</span>
+              <button class="add-btn" onclick="agregar(9)">Agregar +</button>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- CARRITO -->
+
+  <section class="cart-section" id="carrito">
+    <div class="container">
+
+      <div class="cart-box">
+        <h2>🛒 Mi carrito</h2>
+
+        <div id="cart-items">
+          <p class="empty-cart">Todavía no has agregado productos.</p>
+        </div>
+
+        <div class="cart-total">
+          <div>Total:</div>
+          <span id="cart-total">S/ 0.00</span>
+        </div>
+
+        <button class="btn" onclick="finalizarPedido()">
+          Finalizar pedido por WhatsApp ↗
+        </button>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- REGISTRO DE CLIENTES -->
+
+  <section class="register-section" id="registro">
+    <div class="container register-layout">
+
+      <div class="register-info">
+        <div class="eyebrow">Únete a nuestra familia</div>
+
+        <h2>Regístrate y disfruta de un mundo dulce.</h2>
+
+        <p>
+          Crea tu registro de cliente para tener tus datos disponibles
+          en este navegador y facilitar tus próximos pedidos.
+          Completa tus datos y comienza a disfrutar de nuestros sabores.
+        </p>
+      </div>
+
+      <div class="register-card">
+        <h3>Crear mi cuenta</h3>
+
+        <p>Completa tus datos para registrarte como cliente.</p>
+
+        <form id="register-form">
+
+          <div class="field">
+            <label for="nombre">Nombre completo</label>
+            <input
+              type="text"
+              id="nombre"
+              name="nombre"
+              placeholder="Tu nombre completo"
+              required
+              maxlength="100">
+          </div>
+
+          <div class="field">
+            <label for="telefono">Número de celular</label>
+            <input
+              type="tel"
+              id="telefono"
+              name="telefono"
+              placeholder="Ejemplo: 987654321"
+              required
+              pattern="[0-9]{9}"
+              maxlength="9">
+          </div>
+
+          <div class="field">
+            <label for="correo">Correo electrónico</label>
+            <input
+              type="email"
+              id="correo"
+              name="correo"
+              placeholder="tucorreo@gmail.com"
+              required
+              maxlength="150">
+          </div>
+
+          <button class="btn" type="submit">
+            Registrarme
+          </button>
+
+          <p class="register-message" id="register-message"></p>
+
+        </form>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- CONTACTO -->
+
+  <section class="contact">
+    <div class="container">
+
+      <div class="eyebrow">Estamos para ayudarte</div>
+
+      <h2>¿Se te antojó algo dulce?</h2>
+
+      <p>Escríbenos para consultar sabores, precios y opciones de entrega.</p>
+
+      <a
+        class="btn"
+        href="https://wa.me/51927411308"
+        target="_blank"
+        rel="noopener noreferrer">
+        Contactar por WhatsApp ↗
+      </a>
+
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="container">
+    <div class="logo">Cristian <span>Chicotejas.</span></div>
+    <p>Un mundo de dulces sensaciones.</p>
+    <p>© 2026 Cristian Chicotejas. Todos los derechos reservados.</p>
+  </div>
+</footer>
+
+<a
+  class="whatsapp"
+  href="https://wa.me/51927411308"
+  target="_blank"
+  rel="noopener noreferrer"
+  aria-label="Contactar por WhatsApp">
+  ☎
+</a>
+
+<script>
+  // ======================================
+  // CONFIGURACIÓN DE LA TIENDA
+  // ======================================
+
+  const WHATSAPP = "51927411308";
+
+  const productos = [
+    { id: 1, nombre: "Chicotejas de pecanas", precio: 25 },
+    { id: 2, nombre: "Chicotejas de manjar blanco", precio: 22 },
+    { id: 3, nombre: "Chicotejas de chocolate", precio: 23 },
+    { id: 4, nombre: "Chicotejas de coco", precio: 24 },
+    { id: 5, nombre: "Chicotejas de lúcuma", precio: 25 },
+    { id: 6, nombre: "Chicotejas de café", precio: 26 },
+    { id: 7, nombre: "Chicotejas de maracuyá", precio: 27 },
+    { id: 8, nombre: "Chicotejas de fresa", precio: 27 },
+    { id: 9, nombre: "Chicotejas de pistacho", precio: 30 }
+  ];
+
+  let carrito = [];
+
+  // ======================================
+  // FILTROS DEL CATÁLOGO
+  // ======================================
+
+  function filtrar(categoria, boton) {
+    document.querySelectorAll(".filter").forEach(f => {
+      f.classList.remove("active");
+    });
+
+    boton.classList.add("active");
+
+    document.querySelectorAll(".product").forEach(producto => {
+      const coincide =
+        categoria === "todos" ||
+        producto.dataset.categoria === categoria;
+
+      producto.hidden = !coincide;
+    });
+  }
+
+  // ======================================
+  // EFECTO 3D INTERACTIVO
+  // ======================================
+
+  document.querySelectorAll(".product").forEach(tarjeta => {
+
+    tarjeta.addEventListener("mousemove", evento => {
+
+      if (window.innerWidth <= 900) return;
+
+      const rect = tarjeta.getBoundingClientRect();
+
+      const x = evento.clientX - rect.left;
+      const y = evento.clientY - rect.top;
+
+      const centroX = rect.width / 2;
+      const centroY = rect.height / 2;
+
+      const rotacionX = ((y - centroY) / centroY) * -5;
+      const rotacionY = ((x - centroX) / centroX) * 5;
+
+      tarjeta.style.transform =
+        `perspective(1000px) rotateX(${rotacionX}deg) rotateY(${rotacionY}deg) translateY(-8px)`;
+    });
+
+    tarjeta.addEventListener("mouseleave", () => {
+      tarjeta.style.transform = "";
+    });
+
+  });
+
+  // ======================================
+  // CARRITO DE COMPRAS
+  // ======================================
+
+  function agregar(id) {
+    const producto = productos.find(p => p.id === id);
+
+    if (!producto) return;
+
+    const existente = carrito.find(p => p.id === id);
+
+    if (existente) {
+      existente.cantidad++;
+    } else {
+      carrito.push({
+        ...producto,
+        cantidad: 1
+      });
     }
 
-    // Efecto 3D interactivo en las tarjetas.
-    // Se activa al mover el cursor sobre una tarjeta.
+    actualizarCarrito();
+  }
 
-    const tarjetas = document.querySelectorAll(".product-card");
+  function cambiarCantidad(id, cambio) {
+    const producto = carrito.find(p => p.id === id);
 
-    tarjetas.forEach((tarjeta) => {
-      tarjeta.addEventListener("mousemove", (evento) => {
-        if (window.matchMedia("(max-width: 900px)").matches) {
-          return;
-        }
+    if (!producto) return;
 
-        const rect = tarjeta.getBoundingClientRect();
+    producto.cantidad += cambio;
 
-        const x = evento.clientX - rect.left;
-        const y = evento.clientY - rect.top;
+    if (producto.cantidad <= 0) {
+      carrito = carrito.filter(p => p.id !== id);
+    }
 
-        const centroX = rect.width / 2;
-        const centroY = rect.height / 2;
+    actualizarCarrito();
+  }
 
-        const rotacionX = ((y - centroY) / centroY) * -4;
-        const rotacionY = ((x - centroX) / centroX) * 4;
+  function actualizarCarrito() {
+    const contenedor = document.getElementById("cart-items");
+    const contador = document.getElementById("cart-count");
+    const totalTexto = document.getElementById("cart-total");
 
-        tarjeta.style.transform =
-          `perspective(1000px) rotateX(${rotacionX}deg) rotateY(${rotacionY}deg) translateY(-8px)`;
-      });
+    const cantidadTotal = carrito.reduce(
+      (total, producto) => total + producto.cantidad,
+      0
+    );
 
-      tarjeta.addEventListener("mouseleave", () => {
-        tarjeta.style.transform = "";
-      });
+    const total = carrito.reduce(
+      (suma, producto) => suma + producto.precio * producto.cantidad,
+      0
+    );
+
+    contador.textContent = cantidadTotal;
+    totalTexto.textContent = `S/ ${total.toFixed(2)}`;
+
+    if (carrito.length === 0) {
+      contenedor.innerHTML =
+        '<p class="empty-cart">Todavía no has agregado productos.</p>';
+      return;
+    }
+
+    contenedor.innerHTML = carrito.map(producto => `
+      <div class="cart-item">
+        <div>
+          <strong>${producto.nombre}</strong>
+          <small>S/ ${producto.precio.toFixed(2)} por unidad</small>
+        </div>
+
+        <div class="quantity">
+          <button onclick="cambiarCantidad(${producto.id}, -1)">−</button>
+          <span>${producto.cantidad}</span>
+          <button onclick="cambiarCantidad(${producto.id}, 1)">+</button>
+        </div>
+
+        <strong>
+          S/ ${(producto.precio * producto.cantidad).toFixed(2)}
+        </strong>
+      </div>
+    `).join("");
+  }
+
+  function finalizarPedido() {
+    if (carrito.length === 0) {
+      alert("Agrega al menos un producto a tu carrito.");
+      return;
+    }
+
+    const cliente = obtenerCliente();
+
+    const detalle = carrito.map(producto =>
+      `${producto.nombre} x${producto.cantidad} = S/ ${(producto.precio * producto.cantidad).toFixed(2)}`
+    ).join("\n");
+
+    const total = carrito.reduce(
+      (suma, producto) => suma + producto.precio * producto.cantidad,
+      0
+    );
+
+    let mensaje = "Hola, Cristian Chicotejas. Quiero realizar este pedido:\n\n";
+
+    mensaje += detalle;
+    mensaje += `\n\nTotal: S/ ${total.toFixed(2)}`;
+
+    if (cliente) {
+      mensaje += `\n\nCliente: ${cliente.nombre}`;
+      mensaje += `\nCelular: ${cliente.telefono}`;
+    }
+
+    mensaje += "\n\n¿Me pueden confirmar la disponibilidad y el delivery?";
+
+    const url = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(mensaje)}`;
+
+    window.open(url, "_blank");
+  }
+
+  function irACarrito() {
+    document.getElementById("carrito").scrollIntoView({
+      behavior: "smooth"
     });
-  </script>
+  }
+
+  function irARegistro() {
+    document.getElementById("registro").scrollIntoView({
+      behavior: "smooth"
+    });
+  }
+
+  // ======================================
+  // REGISTRO DE CLIENTES
+  // ======================================
+
+  const CLAVE_CLIENTES = "cristian_chicotejas_clientes";
+
+  function obtenerClientes() {
+    try {
+      return JSON.parse(localStorage.getItem(CLAVE_CLIENTES)) || [];
+    } catch {
+      return [];
+    }
+  }
+
+  function guardarClientes(clientes) {
+    localStorage.setItem(
+      CLAVE_CLIENTES,
+      JSON.stringify(clientes)
+    );
+  }
+
+  function obtenerCliente() {
+    try {
+      return JSON.parse(localStorage.getItem("cristian_cliente_actual"));
+    } catch {
+      return null;
+    }
+  }
+
+  document.getElementById("register-form").addEventListener("submit", evento => {
+    evento.preventDefault();
+
+    const nombre = document.getElementById("nombre").value.trim();
+    const telefono = document.getElementById("telefono").value.trim();
+    const correo = document.getElementById("correo").value.trim().toLowerCase();
+
+    const mensaje = document.getElementById("register-message");
+
+    if (!nombre || !telefono || !correo) {
+      mensaje.textContent = "Completa todos los campos.";
+      return;
+    }
+
+    if (!/^[0-9]{9}$/.test(telefono)) {
+      mensaje.textContent = "Ingresa un celular válido de 9 dígitos.";
+      return;
+    }
+
+    const clientes = obtenerClientes();
+
+    const correoExiste = clientes.some(
+      cliente => cliente.correo === correo
+    );
+
+    if (correoExiste) {
+      mensaje.textContent =
+        "Este correo ya está registrado en este navegador.";
+      return;
+    }
+
+    const cliente = {
+      nombre,
+      telefono,
+      correo,
+      fechaRegistro: new Date().toISOString()
+    };
+
+    clientes.push(cliente);
+
+    try {
+      guardarClientes(clientes);
+
+      localStorage.setItem(
+        "cristian_cliente_actual",
+        JSON.stringify(cliente)
+      );
+
+      mensaje.textContent =
+        `¡Bienvenido/a, ${nombre}! Tu registro se guardó correctamente.`;
+
+      document.getElementById("register-form").reset();
+
+    } catch {
+      mensaje.textContent =
+        "No se pudo guardar el registro. Revisa el almacenamiento de tu navegador.";
+    }
+  });
+
+  // ======================================
+  // INICIO
+  // ======================================
+
+  actualizarCarrito();
+</script>
 
 </body>
 </html>
